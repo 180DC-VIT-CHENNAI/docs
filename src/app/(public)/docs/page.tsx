@@ -1,20 +1,57 @@
-import { apiFetch } from "@/lib/api-client";
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
 import Link from "next/link";
 import { ArrowRight, BookOpen, FileText } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import type { DocProject } from "@/types";
 
-async function getPublicProjects(): Promise<DocProject[]> {
-  try {
-    const data = await apiFetch("/api/docs/public/projects");
-    return data.projects || [];
-  } catch {
-    return [];
-  }
+const DOCS_DIR = path.join(process.cwd(), "src/content/docs");
+
+interface ProjectInfo {
+  slug: string;
+  title: string;
+  description: string;
+  pageCount: number;
 }
 
-export default async function DocsIndex() {
-  const projects = await getPublicProjects();
+function getPublicProjects(): ProjectInfo[] {
+  if (!fs.existsSync(DOCS_DIR)) return [];
+
+  const entries = fs.readdirSync(DOCS_DIR, { withFileTypes: true });
+  const projects: ProjectInfo[] = [];
+
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      const dirPath = path.join(DOCS_DIR, entry.name);
+      const indexPath = path.join(dirPath, "index.md");
+      if (fs.existsSync(indexPath)) {
+        const raw = fs.readFileSync(indexPath, "utf-8");
+        const { data } = matter(raw);
+        const pages = fs.readdirSync(dirPath).filter(f => f.endsWith(".md") && f !== "index.md");
+        projects.push({
+          slug: entry.name,
+          title: data.title || entry.name,
+          description: data.description || "",
+          pageCount: pages.length + 1,
+        });
+      }
+    } else if (entry.name.endsWith(".md") && entry.name !== "index.md") {
+      const raw = fs.readFileSync(path.join(DOCS_DIR, entry.name), "utf-8");
+      const { data } = matter(raw);
+      projects.push({
+        slug: entry.name.replace(/\.md$/, ""),
+        title: data.title || entry.name.replace(/\.md$/, ""),
+        description: data.description || "",
+        pageCount: 1,
+      });
+    }
+  }
+
+  return projects;
+}
+
+export default function DocsIndex() {
+  const projects = getPublicProjects();
 
   return (
     <main className="container max-w-7xl mx-auto px-4 py-16">
@@ -60,7 +97,7 @@ export default async function DocsIndex() {
                   </p>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
                     <FileText className="w-4 h-4" />
-                    <span>{project.pageCount ?? project.pages?.length ?? 0} {(project.pageCount ?? project.pages?.length ?? 0) === 1 ? "page" : "pages"}</span>
+                    <span>{project.pageCount} {project.pageCount === 1 ? "page" : "pages"}</span>
                   </div>
                   <div className="flex items-center text-sm font-semibold text-primary mt-auto">
                     View Documentation

@@ -1,23 +1,50 @@
-import { apiFetch } from "@/lib/api-client";
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
 import Link from "next/link";
 import { ArrowLeft, ChevronRight, FileText } from "lucide-react";
-import type { DocProject, DocPage } from "@/types";
 
-async function getProject(slug: string): Promise<{ project: DocProject; pages: DocPage[] } | null> {
-  try {
-    const data = await apiFetch(`/api/docs/public/projects/${slug}`);
-    if (data.success) {
-      return { project: data.project, pages: data.pages || [] };
-    }
-    return null;
-  } catch {
-    return null;
-  }
+const DOCS_DIR = path.join(process.cwd(), "src/content/docs");
+
+interface PageInfo {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+}
+
+function getProject(slug: string): { title: string; description: string; pages: PageInfo[] } | null {
+  const dirPath = path.join(DOCS_DIR, slug);
+  if (!fs.existsSync(dirPath)) return null;
+
+  const indexPath = path.join(dirPath, "index.md");
+  if (!fs.existsSync(indexPath)) return null;
+
+  const raw = fs.readFileSync(indexPath, "utf-8");
+  const { data } = matter(raw);
+
+  const pageFiles = fs.readdirSync(dirPath).filter(f => f.endsWith(".md") && f !== "index.md");
+  const pages: PageInfo[] = pageFiles.map(f => {
+    const pageRaw = fs.readFileSync(path.join(dirPath, f), "utf-8");
+    const { data: pData } = matter(pageRaw);
+    return {
+      id: `${slug}/${f.replace(/\.md$/, "")}`,
+      slug: f.replace(/\.md$/, ""),
+      title: pData.title || f.replace(/\.md$/, ""),
+      description: pData.description || "",
+    };
+  });
+
+  return {
+    title: data.title || slug,
+    description: data.description || "",
+    pages,
+  };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ projectSlug: string }> }) {
   const { projectSlug } = await params;
-  const result = await getProject(projectSlug);
+  const result = getProject(projectSlug);
 
   if (!result) {
     return (
@@ -31,8 +58,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
     );
   }
 
-  const { project, pages } = result;
-
   return (
     <main className="container max-w-5xl mx-auto px-4 py-16">
       <Link
@@ -45,15 +70,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
 
       <div className="mb-12">
         <h1 className="text-4xl font-black tracking-tight mb-4 text-gradient">
-          {project.title}
+          {result.title}
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl">
-          {project.description}
+          {result.description}
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {pages.map((page) => (
+        {result.pages.map((page) => (
           <Link
             key={page.id}
             href={`/docs/${projectSlug}/${page.slug}`}

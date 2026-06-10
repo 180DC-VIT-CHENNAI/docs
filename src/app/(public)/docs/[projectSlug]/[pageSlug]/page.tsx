@@ -1,35 +1,92 @@
-import { apiFetch } from "@/lib/api-client";
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
 import { notFound } from "next/navigation";
 import { MDXContent } from "@/components/mdx-components";
 import { TableOfContents } from "@/components/toc";
 import { Feedback } from "@/components/feedback";
 import { format, parseISO } from "date-fns";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Clock, ChevronRight, FileText, FolderOpen, Calendar, Pencil } from "lucide-react";
+import { ArrowLeft, Clock, ChevronRight, FileText, FolderOpen, Calendar, Pencil } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import type { DocProject, DocPage } from "@/types";
 
-interface PageParams {
-  projectSlug: string;
-  pageSlug: string;
+const DOCS_DIR = path.join(process.cwd(), "src/content/docs");
+
+interface PageData {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  content: string;
+  updatedAt: string;
 }
 
-async function getDocPage(projectSlug: string, pageSlug: string): Promise<{ project: DocProject; page: DocPage; allPages: DocPage[] } | null> {
-  try {
-    const data = await apiFetch(`/api/docs/public/projects/${projectSlug}/pages/${pageSlug}`);
-    if (data.success) {
-      return { project: data.project, page: data.page, allPages: data.allPages || [] };
-    }
-    return null;
-  } catch {
-    return null;
+interface ProjectData {
+  slug: string;
+  title: string;
+  description: string;
+  updatedAt: string;
+}
+
+function getDocPage(projectSlug: string, pageSlug: string): {
+  project: ProjectData;
+  page: PageData;
+  allPages: PageData[];
+} | null {
+  const dirPath = path.join(DOCS_DIR, projectSlug);
+  if (!fs.existsSync(dirPath)) return null;
+
+  const pagePath = path.join(dirPath, `${pageSlug}.md`);
+  if (!fs.existsSync(pagePath)) return null;
+
+  const pageRaw = fs.readFileSync(pagePath, "utf-8");
+  const { data: pageData, content } = matter(pageRaw);
+
+  const indexPath = path.join(dirPath, "index.md");
+  let projectData: any = {};
+  if (fs.existsSync(indexPath)) {
+    const indexRaw = fs.readFileSync(indexPath, "utf-8");
+    const { data } = matter(indexRaw);
+    projectData = data;
   }
+
+  const allPageFiles = fs.readdirSync(dirPath).filter(f => f.endsWith(".md") && f !== "index.md");
+  const allPages: PageData[] = allPageFiles.map(f => {
+    const pRaw = fs.readFileSync(path.join(dirPath, f), "utf-8");
+    const { data: pData } = matter(pRaw);
+    return {
+      id: `${projectSlug}/${f.replace(/\.md$/, "")}`,
+      slug: f.replace(/\.md$/, ""),
+      title: pData.title || f.replace(/\.md$/, ""),
+      description: pData.description || "",
+      content: "",
+      updatedAt: pData.date || new Date().toISOString(),
+    };
+  });
+
+  return {
+    project: {
+      slug: projectSlug,
+      title: projectData.title || projectSlug,
+      description: projectData.description || "",
+      updatedAt: projectData.date || new Date().toISOString(),
+    },
+    page: {
+      id: `${projectSlug}/${pageSlug}`,
+      slug: pageSlug,
+      title: pageData.title || pageSlug,
+      description: pageData.description || "",
+      content,
+      updatedAt: pageData.date || new Date().toISOString(),
+    },
+    allPages,
+  };
 }
 
-export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ projectSlug: string; pageSlug: string }> }): Promise<Metadata> {
   const { projectSlug, pageSlug } = await params;
-  const result = await getDocPage(projectSlug, pageSlug);
+  const result = getDocPage(projectSlug, pageSlug);
   if (!result) return {};
   return {
     title: `${result.page.title} | 180DC Docs`,
@@ -38,9 +95,9 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
   };
 }
 
-export default async function DocPageView({ params }: { params: Promise<PageParams> }) {
+export default async function DocPageView({ params }: { params: Promise<{ projectSlug: string; pageSlug: string }> }) {
   const { projectSlug, pageSlug } = await params;
-  const result = await getDocPage(projectSlug, pageSlug);
+  const result = getDocPage(projectSlug, pageSlug);
 
   if (!result) {
     notFound();
@@ -120,12 +177,8 @@ export default async function DocPageView({ params }: { params: Promise<PagePara
                 <Link href={`/docs/${project.slug}`} className="hover:text-primary transition-colors font-medium">
                   {project.title}
                 </Link>
-                {allPages.length > 1 && (
-                  <>
-                    <ChevronRight className="w-3 h-3" />
-                    <span className="text-foreground">{page.title}</span>
-                  </>
-                )}
+                <ChevronRight className="w-3 h-3" />
+                <span className="text-foreground">{page.title}</span>
               </div>
               <div className="flex items-start justify-between gap-4">
                 <div>
