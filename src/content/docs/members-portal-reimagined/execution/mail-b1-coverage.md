@@ -3,8 +3,6 @@ title: "B1 requirement and evidence ledger"
 description: "B1 requirement and evidence ledger"
 ---
 
-# B1 requirement and evidence ledger
-
 Scope: MAIL-02, engineering spec sections 3.4, 3.5 and 13.D. Built on A1 and
 rebased on A3 (`90c7ee5`). Fixture verification is not a live routing test.
 Partial means a requirement is still uncovered, not an approved scope reduction.

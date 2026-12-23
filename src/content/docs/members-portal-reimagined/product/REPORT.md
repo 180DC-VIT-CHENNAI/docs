@@ -3,8 +3,6 @@ title: "180DC Admin Website - Complete Feature Report"
 description: "180DC Admin Website - Complete Feature Report"
 ---
 
-# 180DC Admin Website - Complete Feature Report
-
 > A simple, plain-English guide to every feature in the application.
 
 ---

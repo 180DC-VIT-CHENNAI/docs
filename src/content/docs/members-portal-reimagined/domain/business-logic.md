@@ -3,8 +3,6 @@ title: "Business Logic — 180DC VIT Chennai Platform"
 description: "Business Logic — 180DC VIT Chennai Platform"
 ---
 
-# Business Logic — 180DC VIT Chennai Platform
-
 ## Member lifecycle
 
 Every status change appends to `person_status_history` with actor, reason and effective date. Promotions are proposed (`people.edit`) and approved by a different holder of `people.promotions.approve` for the position's department; approval adds the tenure, opens an access review and queues a notice, and never touches access. Offboarding (`people.offboard`) moves a person to alumni or removed and runs every registered cleanup step in one batch: work and CRM ownership go to an active successor, tenures end, grants (personal, shared mailbox, CRM record) and sessions are removed, and a handover record is kept.

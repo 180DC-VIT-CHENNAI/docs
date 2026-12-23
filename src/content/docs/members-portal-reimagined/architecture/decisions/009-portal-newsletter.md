@@ -3,8 +3,6 @@ title: "ADR-009: Newsletter in the fresh Void portal"
 description: "ADR-009: Newsletter in the fresh Void portal"
 ---
 
-# ADR-009: Newsletter in the fresh Void portal
-
 Status: decided for the new portal; legacy deployment unchanged.
 
 ## Context and decision

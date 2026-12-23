@@ -3,8 +3,6 @@ title: "Data dictionary"
 description: "Data dictionary"
 ---
 
-# Data dictionary
-
 Synthetic data, fixed seed. Money is in rupees. Dates are ISO-8601. The
 snapshot is **31 August 2026**. The trial ran **1–30 September 2026**. The
 campaign decision is for **1–31 October 2026**.

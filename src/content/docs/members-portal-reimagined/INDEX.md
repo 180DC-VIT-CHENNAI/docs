@@ -3,8 +3,6 @@ title: "Documentation Index"
 description: "Documentation Index"
 ---
 
-# Documentation Index
-
 This repository is documented as an agent-first knowledge system. Start with `AGENTS.md`, then use this index to load only the documents relevant to the task at hand.
 
 ## Document map

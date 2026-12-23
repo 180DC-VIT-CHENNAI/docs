@@ -3,8 +3,6 @@ title: "Portal GitHub integration: coverage"
 description: "Portal GitHub integration: coverage"
 ---
 
-# Portal GitHub integration: coverage
-
 Audit date: 2026-11-05. Branch `feat/portal-github-integration`. Sources: the brief (`.omo/briefs/github-integration.md`), the contract (`.omo/waves/gh-core/design.md`) and the four lane reports (`app-auth`, `webhook`, `api`, `ui`; all four reports exist, no lane failed).
 
 This is a coverage report, not a reduced scope definition. Paths are relative to `apps/portal/` unless stated otherwise.

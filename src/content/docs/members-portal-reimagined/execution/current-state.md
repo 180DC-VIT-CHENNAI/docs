@@ -3,8 +3,6 @@ title: "Current State — 180DC VIT Chennai Platform"
 description: "Current State — 180DC VIT Chennai Platform"
 ---
 
-# Current State — 180DC VIT Chennai Platform
-
 ## Fresh Void portal rollout
 
 The new `apps/portal` is a modular Void SPA/API deployed independently through origin-main CI to `180dc-portal`. Since the approved cutover the portal serves `180dc.vitcc.org`; the legacy Worker stays deployed without a domain for rollback until its retirement is approved. Start portal work with `apps/portal/README.md` and `docs/execution/portal-port-plan.md`; the implementation inventory below primarily describes the legacy system.

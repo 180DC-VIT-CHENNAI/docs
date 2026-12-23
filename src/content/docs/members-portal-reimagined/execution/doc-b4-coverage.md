@@ -3,8 +3,6 @@ title: "DOC-01 / B4 coverage against spec section 8.2"
 description: "DOC-01 / B4 coverage against spec section 8.2"
 ---
 
-# DOC-01 / B4 coverage against spec section 8.2
-
 This is a **partial implementation**, not completion of DOC-01. The following
 maps all nine bullets in the assigned specification to shipped code and tests.
 Paths below are relative to `apps/portal/` unless stated otherwise.

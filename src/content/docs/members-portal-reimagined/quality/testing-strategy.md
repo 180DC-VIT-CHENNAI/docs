@@ -3,8 +3,6 @@ title: "Testing Strategy — 180DC VIT Chennai Platform"
 description: "Testing Strategy — 180DC VIT Chennai Platform"
 ---
 
-# Testing Strategy — 180DC VIT Chennai Platform
-
 ## Void portal verification
 
 Run from `apps/portal`:

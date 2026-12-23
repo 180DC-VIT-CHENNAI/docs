@@ -3,8 +3,6 @@ title: "Architecture Decisions"
 description: "Architecture Decisions"
 ---
 
-# Architecture Decisions
-
 This directory records decisions that future agents should understand before changing the system.
 
 ## Existing decision records

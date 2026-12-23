@@ -3,8 +3,6 @@ title: "Legacy Product Specification — 180DC VIT Chennai Platform"
 description: "Legacy Product Specification — 180DC VIT Chennai Platform"
 ---
 
-# Legacy Product Specification — 180DC VIT Chennai Platform
-
 Historical reference for `apps/admin-api`, `apps/frontend` and the earlier mobile client. This is not the live Void portal contract. Read [product-spec.md](product-spec.md) for the current system; token sign-in, newsletter OTP, legacy quotas and account-request flows below must not be reintroduced into the portal.
 
 ## Scope

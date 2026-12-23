@@ -3,8 +3,6 @@ title: "ADR-012: Shared mailbox inbound storage, threading and quarantine"
 description: "ADR-012: Shared mailbox inbound storage, threading and quarantine"
 ---
 
-# ADR-012: Shared mailbox inbound storage, threading and quarantine
-
 Status: decided for implementation, 2026-10-21. Fixture-verified only; no live inbound route exists yet.
 
 ## Context

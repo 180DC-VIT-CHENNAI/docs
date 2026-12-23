@@ -3,8 +3,6 @@ title: "Backblaze B2 backup and R2 failover (reimagined)"
 description: "Backblaze B2 backup and R2 failover (reimagined)"
 ---
 
-# Backblaze B2 backup and R2 failover (reimagined)
-
 The scheduled backup covers the live Void portal (`180dc-portal`, D1 `180dc-portal-db`) and the retained legacy deployment (`members-portal-reimagined`). Both use the personal account's named R2 buckets. The club deployment has no B2 configuration.
 
 ## What runs

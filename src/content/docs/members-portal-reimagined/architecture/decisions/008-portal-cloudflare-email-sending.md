@@ -3,8 +3,6 @@ title: "ADR-008: Send portal email through Cloudflare Email Sending"
 description: "ADR-008: Send portal email through Cloudflare Email Sending"
 ---
 
-# ADR-008: Send portal email through Cloudflare Email Sending
-
 - **Status:** decided
 - **Date:** 2026-10-17
 

@@ -3,8 +3,6 @@ title: "ADR-010 - Portal collaboration without additional services"
 description: "ADR-010 - Portal collaboration without additional services"
 ---
 
-# ADR-010 - Portal collaboration without additional services
-
 Status: decided for implementation, 2026-10-18.
 
 ## Context

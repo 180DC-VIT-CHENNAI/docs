@@ -3,8 +3,6 @@ title: "Web / Android / guest capability evidence"
 description: "Web / Android / guest capability evidence"
 ---
 
-# Web / Android / guest capability evidence
-
 Snapshot: 8 October 2026. “Implemented” describes source, not a complete release gate. Android device acceptance is pending for every native feature. Guest identities are not yet implemented.
 
 | Capability | Web | Android | Guest | Permission / acceptance evidence |

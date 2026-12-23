@@ -3,8 +3,6 @@ title: "Product specification - 180DC VIT Chennai portal"
 description: "Product specification - 180DC VIT Chennai portal"
 ---
 
-# Product specification - 180DC VIT Chennai portal
-
 ## Production scope
 
 `apps/portal` is the live public site and members portal at `180dc.vitcc.org`. It uses Void, one D1 database, R2 files and the existing minute email queue. The old Worker and frontend remain deployed only for rollback. Their behavior is described in [legacy-product-spec.md](legacy-product-spec.md), not as a roadmap for this app.

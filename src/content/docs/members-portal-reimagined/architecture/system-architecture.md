@@ -3,8 +3,6 @@ title: "System Architecture — 180DC VIT Chennai Platform"
 description: "System Architecture — 180DC VIT Chennai Platform"
 ---
 
-# System Architecture — 180DC VIT Chennai Platform
-
 ## Fresh Void portal architecture
 
 `apps/portal` is the new deployment (`180dc-portal`) and has served `180dc.vitcc.org` since the approved custom-domain cutover; the legacy architecture below describes the old Worker, which stays deployed without a domain for rollback. See ADR-007, ADR-008 and ADR-009.

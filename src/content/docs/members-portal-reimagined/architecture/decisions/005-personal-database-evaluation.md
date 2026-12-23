@@ -3,8 +3,6 @@ title: "ADR-005 — Personal deployment database evaluation"
 description: "ADR-005 — Personal deployment database evaluation"
 ---
 
-# ADR-005 — Personal deployment database evaluation
-
 Status: decided for ongoing development; production capacity selection remains provisional.
 Date: 8 October 2026.
 

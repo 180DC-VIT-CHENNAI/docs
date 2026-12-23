@@ -3,8 +3,6 @@ title: "A4 / ORG-01 requirement coverage"
 description: "A4 / ORG-01 requirement coverage"
 ---
 
-# A4 / ORG-01 requirement coverage
-
 Audit date: 2026-10-21. Assigned specification: sections 5 and 13.E of
 `180DC_Unified_Platform_Engineering_Spec.md`.
 

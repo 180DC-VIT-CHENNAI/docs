@@ -3,8 +3,6 @@ title: "Invariants — 180DC VIT Chennai Platform"
 description: "Invariants — 180DC VIT Chennai Platform"
 ---
 
-# Invariants — 180DC VIT Chennai Platform
-
 ## Member lifecycle invariants
 
 - **ORG-PERM-01:** Department-scoped permissions follow the primary `people.department_id` only; secondary memberships grant nothing.

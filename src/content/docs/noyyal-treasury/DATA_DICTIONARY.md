@@ -3,8 +3,6 @@ title: "Data dictionary"
 description: "Data dictionary"
 ---
 
-# Data dictionary
-
 All data is synthetic and generated from a fixed seed. Money is in rupees
 unless a column ends in `_fcy`; rates are decimals (`0.1025`), not percentages.
 Dates are ISO-8601. Weeks start Monday. `ts` columns are IST.

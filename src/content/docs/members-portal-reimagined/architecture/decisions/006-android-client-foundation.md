@@ -3,8 +3,6 @@ title: "ADR-006 — Android client foundation"
 description: "ADR-006 — Android client foundation"
 ---
 
-# ADR-006 — Android client foundation
-
 Status: decided for the initial client; release acceptance remains open.
 Date: 8 October 2026.
 

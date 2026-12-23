@@ -3,8 +3,6 @@ title: "Scoring and the hidden simulator"
 description: "Scoring and the hidden simulator"
 ---
 
-# Scoring and the hidden simulator
-
 Marketing track rubric. The Finance track's 76-automated-point structure does
 **not** apply here.
 

@@ -3,8 +3,6 @@ title: "Spacemail Setup for 180DC"
 description: "Spacemail Setup for 180DC"
 ---
 
-# Spacemail Setup for 180DC
-
 > **Status:** Live. The `sendEmail()` choke-point, all Resend call-site replacements, the
 > `email_queue` + cron drain, and the `NEWSLETTER_DB` split are deployed. Root Cloudflare
 > DNS records (MX, SPF, `spacemail._domainkey` DKIM) are in place and verified, and the

@@ -3,8 +3,6 @@ title: "Implementation Plan — 180DC VIT Chennai Platform"
 description: "Implementation Plan — 180DC VIT Chennai Platform"
 ---
 
-# Implementation Plan — 180DC VIT Chennai Platform
-
 This plan describes the target state and a safe path to reach it. It is not a fixed schedule; it is a dependency map for agents and maintainers.
 
 Active web work is the Void portal rewrite in `apps/portal`, delivered as PRs to origin `main`: see [ADR-007](../architecture/decisions/007-void-portal-rewrite.md) and the [portal port plan](portal-port-plan.md). The earlier [unified platform delivery plan](unified-platform-plan.md) (web/Android on Srijan's personal Cloudflare account) predates that decision. The extraction roadmap below is historical guidance, not a prerequisite to build every placeholder service.

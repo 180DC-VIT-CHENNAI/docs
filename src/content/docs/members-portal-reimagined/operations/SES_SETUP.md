@@ -3,8 +3,6 @@ title: "Amazon SES Setup for 180DC"
 description: "Amazon SES Setup for 180DC"
 ---
 
-# Amazon SES Setup for 180DC
-
 > **SUPERSEDED** — This plan was never implemented. The newsletter/email migration uses
 > Spacemail SMTP instead; see `docs/operations/SPACEMAIL_SETUP.md`. Kept for history.
 

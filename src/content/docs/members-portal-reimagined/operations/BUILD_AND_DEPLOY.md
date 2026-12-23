@@ -3,8 +3,6 @@ title: "Monorepo Build & Deployment Guide"
 description: "Monorepo Build & Deployment Guide"
 ---
 
-# Monorepo Build & Deployment Guide
-
 This document explains how to build, develop, and deploy the 180DC AdminWebsite Cloudflare Workers monorepo.
 
 ## Prerequisites

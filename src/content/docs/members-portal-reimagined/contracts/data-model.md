@@ -3,8 +3,6 @@ title: "Data Model — 180DC VIT Chennai Platform"
 description: "Data Model — 180DC VIT Chennai Platform"
 ---
 
-# Data Model — 180DC VIT Chennai Platform
-
 ## Void portal CRM schema
 
 `apps/portal/db/schema/crm.ts`, additive migration `20261019163901_dark_madripoor.sql` and its snapshot. The migration also seeds the default stages and the admin/director/member CRM grants.

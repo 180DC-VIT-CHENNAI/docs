@@ -3,8 +3,6 @@ title: "Unified platform baseline audit"
 description: "Unified platform baseline audit"
 ---
 
-# Unified platform baseline audit
-
 Source inspection: 8 October 2026, `reimagined` based on `650048b`. This is an initial source audit, not certification of the club's live deployment.
 
 ## Trust and resource matrix

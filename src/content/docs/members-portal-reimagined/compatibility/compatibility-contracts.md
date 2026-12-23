@@ -3,8 +3,6 @@ title: "Compatibility Contracts — 180DC VIT Chennai Platform"
 description: "Compatibility Contracts — 180DC VIT Chennai Platform"
 ---
 
-# Compatibility Contracts — 180DC VIT Chennai Platform
-
 ## COMP-PORTAL-WORK-01 Additive collaboration
 
 Existing project/task URLs and Google sessions remain valid. Existing task status requests for `pending`/`completed` remain valid; `blocked` requires a reason. Existing project creation defaults to non-internal, preserving publication semantics.

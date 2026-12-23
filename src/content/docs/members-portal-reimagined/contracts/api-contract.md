@@ -3,8 +3,6 @@ title: "API Contract — 180DC VIT Chennai Platform"
 description: "API Contract — 180DC VIT Chennai Platform"
 ---
 
-# API Contract — 180DC VIT Chennai Platform
-
 ## Void portal CRM
 
 Every route needs a personnel session and `crm.view` (403 otherwise). Records the caller cannot see are 404 (`organization_not_found`, `opportunity_not_found`, `contact_not_found`, `proposal_not_found`, `engagement_not_found`) and are excluded from every list, search and count; known-but-forbidden changes are 403. Writes need `crm.manage` plus edit access on the record and share a 300/hour `crm_write` limit. Reads are private/no-store.

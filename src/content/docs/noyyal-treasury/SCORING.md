@@ -3,8 +3,6 @@ title: "Scoring and the judge's simulator"
 description: "Scoring and the judge's simulator"
 ---
 
-# Scoring and the judge's simulator
-
 This page explains how the 100 points are allocated, what is automated, and the
 exact simulator rule the judge uses. The organiser engine and its hidden data
 are private; the formulas here are enough to reason about the trade-offs.

@@ -3,8 +3,6 @@ title: "Deployment — 180DC VIT Chennai Platform"
 description: "Deployment — 180DC VIT Chennai Platform"
 ---
 
-# Deployment — 180DC VIT Chennai Platform
-
 ## Environments
 
 ### Void portal rollout

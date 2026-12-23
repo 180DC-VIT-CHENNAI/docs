@@ -3,8 +3,6 @@ title: "MAIL-05 / B2 coverage against spec section 3.7"
 description: "MAIL-05 / B2 coverage against spec section 3.7"
 ---
 
-# MAIL-05 / B2 coverage against spec section 3.7
-
 This maps each bullet of spec section 3.7 (Email Template Studio) to shipped code
 and tests, and lists what is not covered. Paths are relative to `apps/portal/`.
 Tests: `src/server/templates/render.test.ts` (unit) and

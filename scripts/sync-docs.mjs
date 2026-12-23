@@ -76,23 +76,33 @@ function readFrontmatterTitle(file) {
   }
 }
 
+function stripDuplicateH1(txt) {
+  const fm = txt.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
+  if (!fm) return txt;
+  const body = txt.slice(fm[0].length);
+  // Remove a leading H1 in the body (Starlight renders frontmatter title as H1).
+  const bodyWithoutH1 = body.replace(/^\s*#\s+.+\n+/, '\n');
+  if (bodyWithoutH1 !== body) return fm[0] + bodyWithoutH1.replace(/^\n/, '');
+  return txt;
+}
+
 function ensureFrontmatterTitle(file) {
   let txt = fs.readFileSync(file, 'utf8');
   const fm = txt.match(/^---\s*\n([\s\S]*?)\n---/);
   if (fm) {
-    if (/^title\s*:/m.test(fm[1])) return; // has title
-    // Add title to existing frontmatter
+    if (!/^title\s*:/m.test(fm[1])) {
+      // Add title to existing frontmatter
+      const heading = txt.match(/^#\s+(.+)$/m);
+      const title = (heading ? heading[1].trim() : titleFromName(path.basename(file))).replace(/"/g, '\\"');
+      txt = txt.replace(/^---\s*\n/, `---\ntitle: "${title}"\n`);
+    }
+  } else {
+    // No frontmatter at all - add it
     const heading = txt.match(/^#\s+(.+)$/m);
-    const title = heading ? heading[1].trim() : titleFromName(path.basename(file));
-    txt = txt.replace(/^---\s*\n/, `---\ntitle: "${title.replace(/"/g, '\\"')}"\n`);
-    fs.writeFileSync(file, txt, 'utf8');
-    return;
+    const title = (heading ? heading[1].trim() : titleFromName(path.basename(file))).replace(/"/g, '\\"');
+    txt = `---\ntitle: "${title}"\ndescription: "${title}"\n---\n\n${txt}`;
   }
-  // No frontmatter at all - add it
-  const heading = txt.match(/^#\s+(.+)$/m);
-  const title = heading ? heading[1].trim() : titleFromName(path.basename(file));
-  const safeTitle = title.replace(/"/g, '\\"');
-  txt = `---\ntitle: "${safeTitle}"\ndescription: "${safeTitle}"\n---\n\n${txt}`;
+  txt = stripDuplicateH1(txt);
   fs.writeFileSync(file, txt, 'utf8');
 }
 

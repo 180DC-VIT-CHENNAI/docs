@@ -3,8 +3,6 @@ title: "Portal port plan (admin-api → Void portal)"
 description: "Portal port plan (admin-api → Void portal)"
 ---
 
-# Portal port plan (admin-api → Void portal)
-
 Status: slices 1-10 delivered; the decision behind this is [ADR-007](../architecture/decisions/007-void-portal-rewrite.md). Since the cutover (PR #37, 2026-10-18), `180dc.vitcc.org` is served by `180dc-portal`, and the old `members-portal-reimagined` Worker stays deployed without a domain for rollback.
 
 Each slice below is one PR to `origin/main` and must include:

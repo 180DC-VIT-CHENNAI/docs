@@ -3,8 +3,6 @@ title: "180 Degrees Consulting VIT Chennai — Design System"
 description: "180 Degrees Consulting VIT Chennai — Design System"
 ---
 
-# 180 Degrees Consulting VIT Chennai — Design System
-
 ## 0. Research Log
 
 - Embedded refs: shortlisted `stripe.md`, `linear.app.md`, `vercel.md` → picked `soft-skill.md` (Layer A) + `stripe.md` (Layer B) because Stripe's weight-300 whisper authority, multi-layer chromatic shadows, and progressive tracking are the gold standard for premium consulting-grade web design; adapted from purple to green/white/black brand palette.

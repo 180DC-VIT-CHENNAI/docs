@@ -3,8 +3,6 @@ title: "Newsletter Editor System"
 description: "Newsletter Editor System"
 ---
 
-# Newsletter Editor System
-
 ## Overview
 
 Separate newsletter creation/sending system at `/subscriber/newsletter`, independent from the members portal. Uses OTP-based auth.

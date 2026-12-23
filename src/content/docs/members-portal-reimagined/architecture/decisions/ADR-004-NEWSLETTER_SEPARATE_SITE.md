@@ -3,8 +3,6 @@ title: "ADR-004: Separate newsletter website (Ken-style) in its own repository"
 description: "ADR-004: Separate newsletter website (Ken-style) in its own repository"
 ---
 
-# ADR-004: Separate newsletter website (Ken-style) in its own repository
-
 - **Status:** decided, implemented. Site repo `180DC-VIT-CHENNAI/Newsletters` is deployed
   as a static Worker at `https://180dc-newsletters.technical-vitc.workers.dev` (archive +
   Ken-style article pages + subscribe/unsubscribe). `NEWSLETTER_SITE_URL` points at it;

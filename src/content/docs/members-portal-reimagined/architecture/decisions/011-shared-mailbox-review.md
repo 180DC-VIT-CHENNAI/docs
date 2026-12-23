@@ -3,8 +3,6 @@ title: "ADR-011: Shared mailbox ACLs and review-gated sending"
 description: "ADR-011: Shared mailbox ACLs and review-gated sending"
 ---
 
-# ADR-011: Shared mailbox ACLs and review-gated sending
-
 Status: decided for implementation, 2026-10-19.
 
 ## Context

@@ -3,8 +3,6 @@ title: "Frontend Design Plan - 180DC VIT Chennai"
 description: "Frontend Design Plan - 180DC VIT Chennai"
 ---
 
-# Frontend Design Plan - 180DC VIT Chennai
-
 ## Tech Stack
 
 - Vanilla TypeScript
