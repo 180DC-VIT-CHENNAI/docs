@@ -1,0 +1,60 @@
+---
+title: "Sync every configured repo"
+description: "Sync every configured repo"
+---
+
+﻿---
+title: Quickstart
+description: How to run the 180DC docs hub locally, sync project docs, and deploy to GitHub Pages.
+---
+
+This repo is the **180DC VIT Chennai documentation hub**. It pulls `docs/` folders from repos across the `180DC-VIT-CHENNAI` GitHub org and publishes them as one static Astro Starlight site.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+The local site runs at `http://localhost:4321/docs/` (the `/docs` base path matches GitHub Pages project-site hosting).
+
+## Sync project docs
+
+The sync script clones each source repo's `docs/` folder into `src/content/docs/<slug>/` and regenerates the sidebar.
+
+```bash
+# Sync every configured repo
+npm run sync-docs
+
+# Sync one repo
+npm run sync-docs -- --slug project-saakshi
+```
+
+Source repos are configured in `docs-sources.json`.
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+The static output is written to `dist/`.
+
+## Add a new repo
+
+1. Make sure the source repo has a `docs/` folder (Markdown/MDX pages with frontmatter `title`).
+2. Add an entry to `docs-sources.json` with a `slug`, `label`, and `repo`.
+3. Run `npm run sync-docs -- --slug my-repo` (or trigger the sync workflow).
+4. Commit the result.
+
+## Deployment
+
+GitHub Actions builds the site and deploys it to **GitHub Pages**.
+
+- Workflow: `.github/workflows/deploy.yml`
+- Trigger: push to `main`, manual dispatch, or after the docs sync workflow completes
+- Hosting: GitHub Pages (static)
+
+If you use a custom domain, update `site` and `base` in `astro.config.mjs`.

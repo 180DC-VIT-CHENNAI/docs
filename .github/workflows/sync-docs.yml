@@ -1,0 +1,46 @@
+name: Sync docs
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [docs-updated]
+  schedule:
+    - cron: "0 6 * * *"
+
+concurrency:
+  group: sync-docs
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Sync source repo docs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # Authenticate git for private org repos if needed.
+          git config --global url."https://x-access-token:${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"
+          node scripts/sync-docs.mjs
+      - name: Commit and push changes
+        run: |
+          git add -A src/content/docs src/sidebar.generated.mjs
+          if git diff --cached --quiet; then
+            echo "No doc changes."
+            exit 0
+          fi
+          git commit -m "chore: sync docs from 180DC repos"
+          git push origin HEAD:main

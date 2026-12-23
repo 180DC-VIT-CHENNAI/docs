@@ -1,0 +1,71 @@
+{
+  "mobile": "315 x 740, CPU 4x, 150ms latency / 1.6Mbps",
+  "pages": [
+    {
+      "route": "/",
+      "domNodes": 114,
+      "maxDepth": 9,
+      "viewportWidth": 315,
+      "documentWidth": 315,
+      "cls": 0,
+      "loadMs": 1348
+    },
+    {
+      "route": "/ngo",
+      "domNodes": 106,
+      "maxDepth": 7,
+      "viewportWidth": 315,
+      "documentWidth": 315,
+      "cls": 0,
+      "loadMs": 1506
+    },
+    {
+      "route": "/donor",
+      "domNodes": 122,
+      "maxDepth": 9,
+      "viewportWidth": 315,
+      "documentWidth": 315,
+      "cls": 0,
+      "loadMs": 1370
+    },
+    {
+      "route": "/organisation-registration",
+      "domNodes": 119,
+      "maxDepth": 9,
+      "viewportWidth": 315,
+      "documentWidth": 315,
+      "cls": 0,
+      "loadMs": 1032
+    }
+  ],
+  "memory": [
+    {
+      "cycle": 0,
+      "Documents": 1,
+      "JSEventListeners": 1,
+      "Nodes": 389,
+      "JSHeapUsedSize": 881756
+    },
+    {
+      "cycle": 1,
+      "Documents": 1,
+      "JSEventListeners": 1,
+      "Nodes": 389,
+      "JSHeapUsedSize": 881756
+    },
+    {
+      "cycle": 2,
+      "Documents": 1,
+      "JSEventListeners": 1,
+      "Nodes": 389,
+      "JSHeapUsedSize": 881756
+    }
+  ],
+  "errors": [],
+  "registration": [
+    "slow response has progress feedback; duplicate blocked; validation error permits retry",
+    "successful retry reaches check-email page",
+    "network failure permits retry",
+    "request deadline aborts safely and warns to check inbox before retrying"
+  ]
+}

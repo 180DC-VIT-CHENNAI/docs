@@ -1,0 +1,296 @@
+{
+  "pilots": {
+    "noyyal": {
+      "public_repo": "https://github.com/180DC-VIT-CHENNAI/noyyal-treasury",
+      "starter_visible": {
+        "passed": 8,
+        "failed": 5,
+        "errors": 0,
+        "exit_code": 1
+      },
+      "reference_visible": {
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      "submit": {
+        "exit_code": 0,
+        "tail": "wrote submission to submission/\n{\n  \"files\": {\n    \"forecast.csv\": \"sha256:3469da89b322fd4337e751dd43fc8884bd199599536b1cd7cfd274c69430298a\",\n    \"buffer_plan.csv\": \"sha256:0d855df005f329d25b9a8a4cd17190c98dc3eeefc1651a249dedbf4c0645b6dc\",\n    \"hedge.json\": \"sha256:f159618b49bfb1fc6732bfc9be437ffa8929cd29b784211982beee4a4afbe158\"\n  },\n  \"memo\": null\n}\n"
+      },
+      "hidden_starter": {
+        "mode": "bwrap",
+        "passed": 8,
+        "failed": 16,
+        "errors": 0,
+        "total": 24,
+        "ratio": 0.3333333333333333,
+        "duration_s": 2.035592431999248,
+        "timed_out": false,
+        "stdout_tail": "    flows,\n            pd.DataFrame(columns=[\"week_start\", \"wages_inr\"]),\n            TERMS,\n            {\"current_account_inr\": 0.0, \"cc_drawn_inr\": 10_000_000.0, \"liquid_fund_inr\": 0.0},\n        )\n>       assert abs(result.cc_interest_inr - 10_000_000.0 * 0.1025 / 365.0) < 1.0\nE       assert 39.0030441400304 < 1.0\nE        +  where 39.0030441400304 = abs((2847.2222222222217 - ((10000000.0 * 0.1025) / 365.0)))\nE        +    where 2847.2222222222217 = SimResult(total_cost_inr=2847.2222222222217, cc_interest_inr=2847.2222222222217, overdraw_interest_inr=0.0, penalties_...0, shortfall_days=0, covenant_breaches=0, final_cash_inr=0.0, final_cc_inr=10000000.0, final_liquid_inr=0.0, events=[]).cc_interest_inr\n\n/hidden/test_simulator_hidden.py:35: AssertionError\n_______________________________ test_t_plus_one ________________________________\n\nbundle = DataBundle(ledger=           txn_id value_date  ... fx_rate_applied  post_date\n0      TX-0000001 2023-04-01  ...      ...ening={'as_of': '2026-07-31', 'current_account_inr': 116000000.0, 'cc_drawn_inr': 585000000.0, 'liquid_fund_inr': 0.0})\n\n    def test_t_plus_one(bundle):\n        day = pd.Timestamp(\"2026-08-03\")\n        flows = pd.DataFrame(\n            {\n                \"date\": [day, day + pd.Timedelta(days=1)],\n                \"category\": [\"OTHER\", \"OTHER\"],\n                \"direction\": [\"OUT\", \"IN\"],\n                \"amount_inr\": [2_000_000.0, 0.0],\n            }\n        )\n        result = simulate(\n            _plan(day, 0.0),\n            flows,\n            pd.DataFrame(columns=[\"week_start\", \"wages_inr\"]),\n            TERMS,\n            {\"current_account_inr\": 0.0, \"cc_drawn_inr\": 0.0, \"liquid_fund_inr\": 10_000_000.0},\n        )\n>       assert result.final_liquid_inr == 10_000_000.0\nE       assert 8000000.0 == 10000000.0\nE        +  where 8000000.0 = SimResult(total_cost_inr=-3200.0, cc_interest_inr=0.0, overdraw_interest_inr=0.0, penalties_inr=0.0, liquid_yield_inr=....0, shortfall_days=0, covenant_breaches=0, final_cash_inr=0.0, final_cc_inr=0.0, final_liquid_inr=8000000.0, events=[]).final_liquid_inr\n\n/hidden/test_simulator_hidden.py:55: AssertionError\n=============================== warnings summary ===============================\ntest_api_and_submission_hidden.py::test_health\n  /venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED ../hidden/test_api_and_submission_hidden.py::test_forecast_endpoint - ...\nFAILED ../hidden/test_calendar_hidden.py::test_diwali_dates - NotImplementedE...\nFAILED ../hidden/test_calendar_hidden.py::test_after_last_festival_is_positive\nFAILED ../hidden/test_clean_hidden.py::test_duplicates_removed - NotImplement...\nFAILED ../hidden/test_clean_hidden.py::test_weekly_wages_survive - NotImpleme...\nFAILED ../hidden/test_clean_hidden.py::test_blank_currency_repaired - NotImpl...\nFAILED ../hidden/test_clean_hidden.py::test_eur_jan_2024_uses_eur_rate - NotI...\nFAILED ../hidden/test_fx_hidden.py::test_usd_spot - AssertionError: assert 10...\nFAILED ../hidden/test_fx_hidden.py::test_eur_multiply - AssertionError: asser...\nFAILED ../hidden/test_interfaces_hidden.py::test_lateness_estimator - NotImpl...\nFAILED ../hidden/test_interfaces_hidden.py::test_expected_receipts - NotImple...\nFAILED ../hidden/test_interfaces_hidden.py::test_cash_forecaster_shape - NotI...\nFAILED ../hidden/test_interfaces_hidden.py::test_buffer_shape - NotImplemente...\nFAILED ../hidden/test_interfaces_hidden.py::test_hedge_book - NotImplementedE...\nFAILED ../hidden/test_simulator_hidden.py::test_actual_365 - assert 39.003044...\nFAILED ../hidden/test_simulator_hidden.py::test_t_plus_one - assert 8000000.0...\n16 failed, 8 passed, 1 warning in 1.35s\n"
+      },
+      "hidden_reference": {
+        "mode": "bwrap",
+        "passed": 24,
+        "failed": 0,
+        "errors": 0,
+        "total": 24,
+        "ratio": 1.0,
+        "duration_s": 1.4956165740004508,
+        "timed_out": false,
+        "stdout_tail": "........................                                                 [100%]\n=============================== warnings summary ===============================\ntest_api_and_submission_hidden.py::test_health\n  /venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n24 passed, 1 warning in 0.81s\n"
+      },
+      "sister_baseline": {
+        "valid_origins": 2,
+        "mean_wape": 0.41723002736876585,
+        "details": [
+          {
+            "origin": "2026-05-31",
+            "ok": true,
+            "runtime_s": 0.46,
+            "wape": 0.435961,
+            "problem": null
+          },
+          {
+            "origin": "2026-07-31",
+            "ok": true,
+            "runtime_s": 0.46,
+            "wape": 0.398499,
+            "problem": null
+          }
+        ]
+      },
+      "sister_reference": {
+        "valid_origins": 2,
+        "mean_wape": 0.2435811760194425,
+        "details": [
+          {
+            "origin": "2026-05-31",
+            "ok": true,
+            "wape": 0.243166,
+            "runtime_s": 0.0
+          },
+          {
+            "origin": "2026-07-31",
+            "ok": true,
+            "wape": 0.243997,
+            "runtime_s": 0.0
+          }
+        ]
+      },
+      "score_starter": {
+        "case_id": "c1-noyyal",
+        "team_id": "local",
+        "commit": "6467162",
+        "valid": true,
+        "raw": {
+          "inflow_wape": 0.43259,
+          "outflow_wape": 0.375736,
+          "pinball": 45386770.48,
+          "coverage": 0.9231,
+          "treasury_cost_inr": 14898204.83,
+          "cc_interest_inr": 14822544.0,
+          "overdraw_interest_inr": 5628.36,
+          "penalties_inr": 5000000.0,
+          "liquid_yield_inr": 4929967.53,
+          "shortfall_days": 1,
+          "covenant_breaches": 0,
+          "max_cc_inr": 651358827.17,
+          "final_liquid_inr": 550703022.74
+        },
+        "points": {
+          "core_accuracy": 11.57,
+          "financial_outcome": 10.0,
+          "robustness": 7.0,
+          "engineering": 6.33,
+          "business_judgment": 0.0,
+          "reproducibility": 5.0,
+          "human_review_pending": 2.0,
+          "total": 39.9,
+          "automated_of_76": 37.9
+        },
+        "gates": {
+          "schema_ok": true,
+          "weeks_ok": true,
+          "no_shortfall": false,
+          "cc_limit_ok": false
+        },
+        "flags": [],
+        "tiebreak": [
+          14898204.83,
+          0.4172,
+          0
+        ],
+        "runtime_s": 0.09694631599995773,
+        "problems": []
+      },
+      "score_reference": {
+        "case_id": "c1-noyyal",
+        "team_id": "local",
+        "commit": "unknown",
+        "valid": true,
+        "raw": {
+          "inflow_wape": 0.199914,
+          "outflow_wape": 0.014246,
+          "pinball": 16256956.33,
+          "coverage": 0.7692,
+          "treasury_cost_inr": 10795206.6,
+          "cc_interest_inr": 14788845.37,
+          "overdraw_interest_inr": 0.0,
+          "penalties_inr": 0.0,
+          "liquid_yield_inr": 3993638.77,
+          "shortfall_days": 0,
+          "covenant_breaches": 0,
+          "max_cc_inr": 591358827.17,
+          "final_liquid_inr": 490703022.74
+        },
+        "points": {
+          "core_accuracy": 25.0,
+          "financial_outcome": 25.0,
+          "robustness": 10.0,
+          "engineering": 13.0,
+          "business_judgment": 0.0,
+          "reproducibility": 5.0,
+          "human_review_pending": 2.0,
+          "total": 78.0,
+          "automated_of_76": 76.0
+        },
+        "gates": {
+          "schema_ok": true,
+          "weeks_ok": true,
+          "no_shortfall": true,
+          "cc_limit_ok": true
+        },
+        "flags": [],
+        "tiebreak": [
+          10795206.6,
+          0.2436,
+          0
+        ],
+        "runtime_s": 0.09443328800261952,
+        "problems": []
+      }
+    },
+    "rasoi": {
+      "public_repo": "https://github.com/180DC-VIT-CHENNAI/rasoi-offer-roulette",
+      "starter_visible": {
+        "passed": 12,
+        "failed": 3,
+        "errors": 0,
+        "exit_code": 1
+      },
+      "reference_visible": {
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      "submit_starter": {
+        "exit_code": 0,
+        "tail": "tal_profit_inr\": -4146216.4,\n    \"customers_offered\": 50000,\n    \"opt_out_respected\": true\n  },\n  \"files\": {\n    \"predictions.csv\": \"sha256:1fd2830ad705d826c6b524d32a8eb1b7f2abca1a297901405ffc9c7095f5b808\",\n    \"plan.csv\": \"sha256:c993a835f5008de4be48ef524b09d5f3eca197967b723e63b255b892edd82e4e\",\n    \"portfolio.json\": \"sha256:191bde094029bd5ddd17af40ec7696285605b4d27682e94bcedfb91d167ae66c\"\n  }\n}\n"
+      },
+      "submit_reference": {
+        "exit_code": 0,
+        "tail": "tal_profit_inr\": 1650150.88,\n    \"customers_offered\": 55993,\n    \"opt_out_respected\": true\n  },\n  \"files\": {\n    \"predictions.csv\": \"sha256:b001a8fdab92ba9a70aa5fffc0110055c0efe8f0a4441a7879c39d77737cdf8d\",\n    \"plan.csv\": \"sha256:f26cf7872fb1c9d1752a087b7417cf7149f5a12496c2a44a6eb601bacb5336d4\",\n    \"portfolio.json\": \"sha256:11a45a40beeb0e5080da19be58bf58b84b172c423dbab5ae55a66c9950a16b4d\"\n  }\n}\n"
+      },
+      "hidden_starter": {
+        "mode": "bwrap",
+        "passed": 9,
+        "failed": 7,
+        "errors": 0,
+        "total": 16,
+        "ratio": 0.5625,
+        "duration_s": 2.165090365000651,
+        "timed_out": false,
+        "stdout_tail": "ataBundle(customers=       customer_id     city  ... weekend_share  late_night_share\n0        CU-000001  Chennai  ......te(2026, 10, 1), campaign_window_days=30, customers=200000, profit_per_order_inr=55.0, discount_budget_inr=80000000.0))\n\n    def test_model_shape_and_finite(bundle):\n>       model = UpliftModel().fit(bundle.trial, bundle.customers)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/hidden/test_uplift_hidden.py:8: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <rasoi.model.uplift.UpliftModel object at 0x7f369908ea10>\ntrial =       customer_id offer_date  ... discount_inr_used  responded\n0       CU-087852 2026-09-01  ...             40.57    ....              0.00          1\n39999   CU-176314 2026-09-01  ...             79.77          1\n\n[40000 rows x 7 columns]\ncustomers =        customer_id     city  ... weekend_share  late_night_share\n0        CU-000001  Chennai  ...        0.0000       ...  0.3333            0.1667\n199999   CU-200000  Chennai  ...        0.4048            0.1905\n\n[200000 rows x 18 columns]\n\n    def fit(self, trial: pd.DataFrame, customers: pd.DataFrame) -> UpliftModel:\n>       raise NotImplementedError(\"ISSUE-01: implement UpliftModel.fit()\")\nE       NotImplementedError: ISSUE-01: implement UpliftModel.fit()\n\nsrc/rasoi/model/uplift.py:33: NotImplementedError\n_________________________ test_negative_uplift_allowed _________________________\n\nbundle = DataBundle(customers=       customer_id     city  ... weekend_share  late_night_share\n0        CU-000001  Chennai  ......te(2026, 10, 1), campaign_window_days=30, customers=200000, profit_per_order_inr=55.0, discount_budget_inr=80000000.0))\n\n    def test_negative_uplift_allowed(bundle):\n>       pred = UpliftModel().fit(bundle.trial, bundle.customers).predict(bundle.customers)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/hidden/test_uplift_hidden.py:25: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <rasoi.model.uplift.UpliftModel object at 0x7f36429e4510>\ntrial =       customer_id offer_date  ... discount_inr_used  responded\n0       CU-087852 2026-09-01  ...             40.57    ....              0.00          1\n39999   CU-176314 2026-09-01  ...             79.77          1\n\n[40000 rows x 7 columns]\ncustomers =        customer_id     city  ... weekend_share  late_night_share\n0        CU-000001  Chennai  ...        0.0000       ...  0.3333            0.1667\n199999   CU-200000  Chennai  ...        0.4048            0.1905\n\n[200000 rows x 18 columns]\n\n    def fit(self, trial: pd.DataFrame, customers: pd.DataFrame) -> UpliftModel:\n>       raise NotImplementedError(\"ISSUE-01: implement UpliftModel.fit()\")\nE       NotImplementedError: ISSUE-01: implement UpliftModel.fit()\n\nsrc/rasoi/model/uplift.py:33: NotImplementedError\n=============================== warnings summary ===============================\n../venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED ../hidden/test_api_hidden.py::test_predict - assert 501 == 200\nFAILED ../hidden/test_budget_hidden.py::test_cost_formula - assert np.False_\nFAILED ../hidden/test_budget_hidden.py::test_select_respects_opt_out_and_budget\nFAILED ../hidden/test_optimizer_hidden.py::test_budget_and_opt_out - NotImple...\nFAILED ../hidden/test_revenue_hidden.py::test_first_order_discount - assert n...\nFAILED ../hidden/test_uplift_hidden.py::test_model_shape_and_finite - NotImpl...\nFAILED ../hidden/test_uplift_hidden.py::test_negative_uplift_allowed - NotImp...\n7 failed, 9 passed, 1 warning in 1.35s\n"
+      },
+      "hidden_reference": {
+        "mode": "bwrap",
+        "passed": 16,
+        "failed": 0,
+        "errors": 0,
+        "total": 16,
+        "ratio": 1.0,
+        "duration_s": 21.386799504998635,
+        "timed_out": false,
+        "stdout_tail": "................                                                         [100%]\n=============================== warnings summary ===============================\n../venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\ntest_uplift_hidden.py::test_model_shape_and_finite\n  /venv/lib/python3.11/site-packages/joblib/externals/loky/backend/context.py:134: UserWarning: Could not find the number of physical cores for the following reason:\n  found 0 physical cores < 1\n  Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n16 passed, 2 warnings in 20.35s\n"
+      },
+      "score_starter": {
+        "case_id": "m3-rasoi",
+        "team_id": "local",
+        "commit": "b5e3d28",
+        "valid": true,
+        "raw": {
+          "true_extra_profit_inr": -373072.36,
+          "true_discount_cost_inr": 4170768.91,
+          "uplift_mae": 0.540072,
+          "customers_offered": 50000,
+          "opt_out_contacted": 0,
+          "claimed_expected_profit_inr": -4146216.4
+        },
+        "points": {
+          "hidden_profit": 16.0,
+          "hidden_uplift": 8.0,
+          "hidden_total_of_60": 24.0,
+          "reproducibility_of_10": 10.0,
+          "memo_pending_of_20": 20.0,
+          "demo_pending_of_10": 10.0,
+          "total_automated_of_70": 34.0
+        },
+        "gates": {
+          "schema_ok": true,
+          "budget_ok": true,
+          "opt_out_ok": true,
+          "discount_cost_inr": 4170768.91,
+          "customers_offered": 50000
+        },
+        "flags": [],
+        "tiebreak": [
+          -373072.36,
+          -0.540072,
+          0
+        ],
+        "runtime_s": 0.6034705099991697,
+        "problems": []
+      },
+      "score_reference": {
+        "case_id": "m3-rasoi",
+        "team_id": "local",
+        "commit": "unknown",
+        "valid": true,
+        "raw": {
+          "true_extra_profit_inr": 1194923.99,
+          "true_discount_cost_inr": 2267155.44,
+          "uplift_mae": 0.368564,
+          "customers_offered": 55993,
+          "opt_out_contacted": 0,
+          "claimed_expected_profit_inr": 1650150.88
+        },
+        "points": {
+          "hidden_profit": 40.0,
+          "hidden_uplift": 20.0,
+          "hidden_total_of_60": 60.0,
+          "reproducibility_of_10": 10.0,
+          "memo_pending_of_20": 20.0,
+          "demo_pending_of_10": 10.0,
+          "total_automated_of_70": 70.0
+        },
+        "gates": {
+          "schema_ok": true,
+          "budget_ok": true,
+          "opt_out_ok": true,
+          "discount_cost_inr": 2267155.44,
+          "customers_offered": 55993
+        },
+        "flags": [],
+        "tiebreak": [
+          1194923.99,
+          -0.368564,
+          0
+        ],
+        "runtime_s": 0.5780238110019127,
+        "problems": []
+      }
+    }
+  }
+}

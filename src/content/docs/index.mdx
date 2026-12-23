@@ -1,0 +1,51 @@
+---
+title: "Index"
+description: "Index"
+---
+
+﻿---
+title: 180DC VIT Chennai Docs
+description: Documentation hub for 180 Degrees Consulting, VIT Chennai — guides, playbooks, and project references for every 180DC repo.
+template: splash
+hero:
+  tagline: The documentation hub for 180 Degrees Consulting, VIT Chennai. Guides, playbooks, and project references — aggregated from every 180DC repo into one place.
+  actions:
+    - text: Browse the docs
+      link: /docs/quickstart/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/180DC-VIT-CHENNAI/docs
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Start with the hub
+
+<CardGrid stagger>
+  <Card title="How this hub works" icon="open-book">
+    Each 180DC repo keeps its docs in a `docs/` folder. This site syncs them into one searchable Starlight site.
+  </Card>
+  <Card title="Edit docs at the source" icon="pencil">
+    Update a project's docs in that project's own repo. The sync workflow pulls the changes here automatically.
+  </Card>
+  <Card title="One place for every team" icon="group">
+    Product, ops, events, and project teams all land in the same docs hub — no hunting through repos.
+  </Card>
+  <Card title="Built for GitHub Pages" icon="rocket">
+    Static Astro + Starlight build, deployed by GitHub Actions. No Mintlify app required.
+  </Card>
+</CardGrid>
+
+## Explore project docs
+
+<CardGrid>
+  <LinkCard title="Members Website" href="/docs/members-website/" description="Member-facing portal docs." />
+  <LinkCard title="Admin Website" href="/docs/admin-website/" description="Internal operations and admin tooling." />
+  <LinkCard title="Project Saakshi" href="/docs/project-saakshi/" description="Donations, field work, and impact tracking." />
+  <LinkCard title="180DC Instagram" href="/docs/180dc-instagram/" description="Instagram workflows and automation." />
+  <LinkCard title="Doomforge Factory" href="/docs/doomforge-factory/" description="DOOMFORGE 2026 generator and scoring factory." />
+  <LinkCard title="CRM Mails Automation" href="/docs/crm-mails-automation/" description="CRM mail workflow automation." />
+</CardGrid>
