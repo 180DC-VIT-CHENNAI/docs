@@ -596,15 +596,25 @@ starlight-toc h2 {
   margin-block: 1.25rem;
 }
 .expressive-code .frame {
-  border-radius: 16px;
+  border-radius: 14px;
   box-shadow: 0 8px 24px rgba(0,0,0,0.10);
   border: 1px solid color-mix(in srgb, var(--sl-color-gray-5) 90%, transparent);
+  overflow: hidden;
 }
 :root[data-theme='light'] .expressive-code .frame {
   box-shadow: 0 8px 22px rgba(20, 23, 20, 0.06);
 }
 .expressive-code pre {
-  border-radius: 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.expressive-code .frame.is-terminal figcaption.header {
+  border-bottom: 1px solid color-mix(in srgb, var(--sl-color-gray-5) 85%, transparent);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.expressive-code .frame.has-title:not(.is-terminal) figcaption.header {
+  border-bottom: 1px solid color-mix(in srgb, var(--sl-color-gray-5) 85%, transparent);
 }
 
 /* Pagination */
