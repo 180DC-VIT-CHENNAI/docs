@@ -2,6 +2,8 @@
 title: 180DC VIT Chennai Docs
 description: Documentation hub for 180 Degrees Consulting, VIT Chennai — guides, playbooks, and project references for every 180DC repo.
 template: splash
+prev: false
+next: false
 hero:
   tagline: The official documentation hub for 180 Degrees Consulting, VIT Chennai — part of the world's largest university-based consultancy. Find guides, playbooks, and project references in one place.
   actions:
@@ -15,34 +17,73 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
-
 ## Built for the way 180DC works
 
-<CardGrid stagger>
-  <Card title="One hub, every project" icon="open-book">
-    Docs from across 180DC VIT Chennai repos are synced into one searchable home, so the team starts in the same place.
-  </Card>
-  <Card title="Edited at the source" icon="pencil">
-    Each project owns its docs in its own `docs/` folder. Update the source repo and the hub pulls the change in.
-  </Card>
-  <Card title="Made for real handoffs" icon="group">
-    Product, ops, events, and consulting teams get the same context — fewer buried threads, faster onboarding.
-  </Card>
-  <Card title="Public by default" icon="rocket">
-    This hub currently publishes public 180DC repos only. Static Astro + Starlight, deployed by GitHub Actions.
-  </Card>
-</CardGrid>
+<div class="dc-bento">
+  <div class="dc-bento-main">
+    <p class="dc-bento-kicker">How the hub works</p>
+    <p class="dc-bento-title">Write docs where the work happens. <span>Read them in one place.</span></p>
+    <p class="dc-bento-text">Every project keeps its own <code>docs/</code> folder. This hub syncs them into a single, searchable 180DC library — so context travels with the team, not in chat threads.</p>
+    <div class="dc-bento-flow" aria-label="Docs flow">
+      <span class="dc-flow-node">Project repo</span>
+      <span class="dc-flow-arrow" aria-hidden="true">→</span>
+      <span class="dc-flow-node">docs/ folder</span>
+      <span class="dc-flow-arrow" aria-hidden="true">→</span>
+      <span class="dc-flow-node dc-flow-node-accent">180DC Docs Hub</span>
+    </div>
+  </div>
+
+  <div class="dc-bento-stack">
+    <div class="dc-bento-card">
+      <p class="dc-bento-card-title">Owned by the source repo</p>
+      <p class="dc-bento-card-text">Teams update docs next to the code. No duplicate wiki to forget.</p>
+    </div>
+    <div class="dc-bento-card">
+      <p class="dc-bento-card-title">Built for real handoffs</p>
+      <p class="dc-bento-card-text">Product, ops, events, and consulting get the same context fast.</p>
+    </div>
+    <div class="dc-bento-card dc-bento-card-soft">
+      <p class="dc-bento-card-title">Public by default</p>
+      <p class="dc-bento-card-text">Only public 180DC repos are published here right now.</p>
+    </div>
+  </div>
+</div>
 
 ## Explore project docs
 
-<p class="dc-section-lead">Live project documentation, synced from public 180DC repositories.</p>
+<p class="dc-section-lead">Live documentation, synced from public 180DC repositories.</p>
 
-<CardGrid>
-  <LinkCard title="Members Portal (Reimagined)" href="/docs/members-portal-reimagined/" description="Product, architecture, and operations docs for the 180DC members portal." />
-  <LinkCard title="Rasoi Offer Roulette" href="/docs/rasoi-offer-roulette/" description="DOOMFORGE 2026 marketing-track case: game design, offers, and brand guardrails." />
-  <LinkCard title="Noyyal Treasury" href="/docs/noyyal-treasury/" description="DOOMFORGE 2026 finance-track case: crisis plan, controls, and sponsor-ready numbers." />
-</CardGrid>
+<div class="dc-project-shelf">
+  <a class="dc-project-card" href="/docs/members-portal-reimagined/">
+    <div class="dc-project-top">
+      <span class="dc-project-tag">Portal</span>
+      <span class="dc-project-status"><span class="dc-project-status-dot" aria-hidden="true"></span>Public</span>
+    </div>
+    <p class="dc-project-name">Members Portal (Reimagined)</p>
+    <p class="dc-project-desc">Product, architecture, and operations docs for the 180DC members portal.</p>
+    <span class="dc-project-cta">Open docs <span aria-hidden="true">→</span></span>
+  </a>
+
+  <a class="dc-project-card" href="/docs/rasoi-offer-roulette/">
+    <div class="dc-project-top">
+      <span class="dc-project-tag">DOOMFORGE 2026</span>
+      <span class="dc-project-status"><span class="dc-project-status-dot" aria-hidden="true"></span>Public</span>
+    </div>
+    <p class="dc-project-name">Rasoi Offer Roulette</p>
+    <p class="dc-project-desc">Marketing-track case: game design, offers, and brand guardrails.</p>
+    <span class="dc-project-cta">Open docs <span aria-hidden="true">→</span></span>
+  </a>
+
+  <a class="dc-project-card" href="/docs/noyyal-treasury/">
+    <div class="dc-project-top">
+      <span class="dc-project-tag">DOOMFORGE 2026</span>
+      <span class="dc-project-status"><span class="dc-project-status-dot" aria-hidden="true"></span>Public</span>
+    </div>
+    <p class="dc-project-name">Noyyal Treasury</p>
+    <p class="dc-project-desc">Finance-track case: crisis plan, controls, and sponsor-ready numbers.</p>
+    <span class="dc-project-cta">Open docs <span aria-hidden="true">→</span></span>
+  </a>
+</div>
 
 <div class="dc-brand-footer">
   <img src="/docs/VIT-chennai.png" alt="VIT Chennai campus" class="dc-brand-footer-image" width="120" height="90" loading="lazy" />

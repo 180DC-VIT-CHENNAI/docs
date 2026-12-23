@@ -5,15 +5,36 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 <Default {...Astro.props}><slot /></Default>
 
 <footer class="dc-global-footer">
-  <div class="dc-global-footer-inner">
-    <div class="dc-global-footer-brand">
-      <p class="dc-global-footer-title">180 Degrees Consulting <span class="dc-global-footer-sep">·</span> VIT Chennai</p>
-      <p class="dc-global-footer-sub">Social impact consulting. Student-led. Built for real outcomes.</p>
+  <div class="dc-footer-content">
+    <div class="dc-footer-info">
+      <h3 class="dc-footer-heading">180DC VIT Chennai</h3>
+      <p class="dc-footer-muted">Vellore Institute of Technology, Chennai Campus</p>
+      <a href="mailto:technical.vitc@180dc.org" class="dc-footer-email">technical.vitc@180dc.org</a>
+
+      <div class="dc-footer-social">
+        <p class="dc-footer-label">Connect With Us</p>
+        <div class="dc-footer-social-links">
+          <a href="https://www.linkedin.com/company/180-degrees-consulting-vit-chennai/posts/?feedView=all" target="_blank" rel="noopener noreferrer" class="dc-social-btn">LinkedIn</a>
+          <a href="https://www.instagram.com/180dc.vitc/" target="_blank" rel="noopener noreferrer" class="dc-social-btn">Instagram</a>
+        </div>
+      </div>
     </div>
-    <div class="dc-global-footer-links">
-      <a href="https://github.com/180DC-VIT-CHENNAI" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://180dcvitc.org/" target="_blank" rel="noreferrer">Main website</a>
-      <a href="https://180dc-vit-chennai.github.io/docs/">Docs hub</a>
+
+    <div class="dc-footer-about">
+      <p class="dc-footer-label">About 180DC</p>
+      <p class="dc-footer-about-text">180 Degrees Consulting is the world's largest consultancy for non-profits and social enterprises, with 190+ branches across universities worldwide. Our VIT Chennai branch connects talented students with organizations that need strategic support to maximize their impact.</p>
     </div>
+
+    <div class="dc-footer-links">
+      <p class="dc-footer-label">Quick Links</p>
+      <a href="https://180dcvitc.org/#about" target="_blank" rel="noopener noreferrer">About</a>
+      <a href="https://180dcvitc.org/#case-studies" target="_blank" rel="noopener noreferrer">Case Studies</a>
+      <a href="https://180dcvitc.org/#partners" target="_blank" rel="noopener noreferrer">Partners</a>
+      <a href="https://180dcvitc.org/recruitments" target="_blank" rel="noopener noreferrer">Recruitments</a>
+    </div>
+  </div>
+  <div class="dc-footer-bottom">
+    <p>© 180 Degrees Consulting, VIT Chennai</p>
+    <p class="dc-footer-bottom-note">Documentation hub · Built with Astro Starlight</p>
   </div>
 </footer>
