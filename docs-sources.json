@@ -1,16 +1,7 @@
 {
   "sources": [
-    { "slug": "members-website", "label": "Members Website", "repo": "180DC-VIT-CHENNAI/180dc-members-website" },
-    { "slug": "admin-website", "label": "Admin Website", "repo": "180DC-VIT-CHENNAI/180dc-admin-website" },
     { "slug": "members-portal-reimagined", "label": "Members Portal (Reimagined)", "repo": "180DC-VIT-CHENNAI/members-portal-reimagined" },
-    { "slug": "project-saakshi", "label": "Project Saakshi", "repo": "180DC-VIT-CHENNAI/Project-Saakshi" },
-    { "slug": "180dc-instagram", "label": "180DC Instagram", "repo": "180DC-VIT-CHENNAI/180DC-Instagram" },
-    { "slug": "project-ai-ml-desktop-assistant", "label": "AI/ML Desktop Assistant", "repo": "180DC-VIT-CHENNAI/Project-AI-ML-Desktop-Assistant" },
-    { "slug": "crm-mails-automation", "label": "CRM Mails Automation", "repo": "180DC-VIT-CHENNAI/crm_mails_automation" },
-    { "slug": "doomforge-factory", "label": "Doomforge Factory", "repo": "180DC-VIT-CHENNAI/doomforge-factory" },
     { "slug": "rasoi-offer-roulette", "label": "Rasoi Offer Roulette", "repo": "180DC-VIT-CHENNAI/rasoi-offer-roulette" },
-    { "slug": "noyyal-treasury", "label": "Noyyal Treasury", "repo": "180DC-VIT-CHENNAI/noyyal-treasury" },
-    { "slug": "godavri-freights", "label": "Godavri Freights", "repo": "180DC-VIT-CHENNAI/godavri_freights" },
-    { "slug": "borrowed-audiences", "label": "Borrowed Audiences", "repo": "180DC-VIT-CHENNAI/borrowed_audiences" }
+    { "slug": "noyyal-treasury", "label": "Noyyal Treasury", "repo": "180DC-VIT-CHENNAI/noyyal-treasury" }
   ]
 }

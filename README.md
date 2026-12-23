@@ -2,7 +2,7 @@
 
 Documentation hub for **180 Degrees Consulting, VIT Chennai**. Built with **Astro Starlight** and deployed as a static site to **GitHub Pages**.
 
-This repo aggregates `docs/` folders from repos across the `180DC-VIT-CHENNAI` GitHub org into one searchable docs site.
+This repo aggregates `docs/` folders from public repos across the `180DC-VIT-CHENNAI` GitHub org into one searchable docs site. (Private repos are not published by default.)
 
 ## How it works
 
