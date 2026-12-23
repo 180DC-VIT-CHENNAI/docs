@@ -56,7 +56,67 @@ header.header {
 }
 .site-title { font-weight: 700; letter-spacing: -0.01em; }
 .site-title img { height: 2.2rem; width: auto; max-height: 2.4rem; }
-.sidebar-pane { border-inline-end: 1px solid color-mix(in srgb, var(--sl-color-gray-5) 70%, transparent); }
+/* Spacious sidebars (left nav + right TOC) */
+:root {
+  --sl-sidebar-width: 19rem;
+  --sl-sidebar-pad-x: 1.25rem;
+}
+.sidebar-pane {
+  border-inline-end: 1px solid color-mix(in srgb, var(--sl-color-gray-5) 70%, transparent);
+  padding-inline: 0.25rem;
+}
+.sidebar-content {
+  padding: 1.25rem var(--sl-sidebar-pad-x) 2rem;
+}
+.sidebar-content .top-level > li + li {
+  margin-top: 0.35rem;
+}
+.sidebar-content summary,
+.sidebar-content a {
+  padding-block: 0.45rem;
+  line-height: 1.45;
+}
+.sidebar-content .large {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.sidebar-content .group-label .large,
+.sidebar-content details > summary .large {
+  letter-spacing: 0.005em;
+}
+.right-sidebar-panel {
+  padding: 1rem 0 2rem 1rem;
+}
+starlight-toc nav {
+  padding-inline-start: 0.25rem;
+}
+starlight-toc a {
+  padding-block: 0.38rem;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+starlight-toc h2 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  color: var(--sl-color-gray-3);
+}
+.right-sidebar {
+  border-inline-start: 1px solid color-mix(in srgb, var(--sl-color-gray-5) 55%, transparent);
+}
+@media (min-width: 72rem) {
+  .main-pane {
+    padding-inline: clamp(1rem, 2vw, 2rem);
+  }
+  [data-has-sidebar][data-has-toc] .main-pane {
+    width: calc(100% - (var(--sl-sidebar-width) * 0.15));
+  }
+}
+@media (max-width: 72rem) {
+  .right-sidebar { border-inline-start: 0; }
+}
 
 /* Type */
 .sl-markdown-content h1,
