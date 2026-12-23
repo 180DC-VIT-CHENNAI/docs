@@ -319,9 +319,10 @@ starlight-toc h2 {
 .dc-hero-image {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 21 / 9;
+  max-height: 360px;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 38%;
   filter: saturate(0.62) brightness(0.97) contrast(1.02);
   transform: scale(1.001);
 }
