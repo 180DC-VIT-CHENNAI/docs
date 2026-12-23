@@ -12,24 +12,25 @@ export default defineConfig({
       title: '180DC VIT Chennai',
       description: 'Documentation hub for 180 Degrees Consulting, VIT Chennai — guides, playbooks, and project references for every 180DC repo.',
       logo: {
-        light: './src/assets/logo-light.svg',
-        dark: './src/assets/logo-dark.svg',
-        replacesTitle: false,
+        light: './src/assets/official-logo.png',
+        dark: './src/assets/official-logo.png',
+        replacesTitle: true,
       },
+      favicon: '/favicon.png',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/180DC-VIT-CHENNAI' },
       ],
       customCss: ['./src/styles/custom.css'],
       sidebar,
       head: [
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#7FA83A' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#8DC63F' } },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true } },
         {
           tag: 'link',
           attrs: {
             rel: 'stylesheet',
-            href: 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap',
+            href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap',
           },
         },
       ],
