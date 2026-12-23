@@ -3,9 +3,9 @@ title: 180DC VIT Chennai Docs
 description: Documentation hub for 180 Degrees Consulting, VIT Chennai — guides, playbooks, and project references for every 180DC repo.
 template: splash
 hero:
-  tagline: The official docs hub for 180 Degrees Consulting, VIT Chennai — part of the world's largest university-based consultancy. Find project guides, playbooks, and references in one place.
+  tagline: The official documentation hub for 180 Degrees Consulting, VIT Chennai — part of the world's largest university-based consultancy. Find guides, playbooks, and project references in one place.
   actions:
-    - text: Browse the docs
+    - text: Read the quickstart
       link: /docs/quickstart/
       icon: right-arrow
       variant: primary
@@ -17,35 +17,38 @@ hero:
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-## Start with the hub
+## Built for the way 180DC works
 
 <CardGrid stagger>
-  <Card title="How this hub works" icon="open-book">
-    Each 180DC repo keeps its docs in a `docs/` folder. This site syncs them into one searchable Starlight site.
+  <Card title="One hub, every project" icon="open-book">
+    Docs from across 180DC VIT Chennai repos are synced into one searchable home, so the team starts in the same place.
   </Card>
-  <Card title="Edit docs at the source" icon="pencil">
-    Update a project's docs in that project's own repo. The sync workflow pulls the changes here automatically.
+  <Card title="Edited at the source" icon="pencil">
+    Each project owns its docs in its own `docs/` folder. Update the source repo and the hub pulls the change in.
   </Card>
-  <Card title="One place for every team" icon="group">
-    Product, ops, events, and project teams all land in the same docs hub — no hunting through repos.
+  <Card title="Made for real handoffs" icon="group">
+    Product, ops, events, and consulting teams get the same context — fewer buried threads, faster onboarding.
   </Card>
-  <Card title="Built for GitHub Pages" icon="rocket">
-    Static Astro + Starlight build, deployed by GitHub Actions.
+  <Card title="Public by default" icon="rocket">
+    This hub currently publishes public 180DC repos only. Static Astro + Starlight, deployed by GitHub Actions.
   </Card>
 </CardGrid>
 
 ## Explore project docs
 
+<p class="dc-section-lead">Live project documentation, synced from public 180DC repositories.</p>
+
 <CardGrid>
-  <LinkCard title="Members Portal (Reimagined)" href="/docs/members-portal-reimagined/" description="180DC members portal docs." />
-  <LinkCard title="Rasoi Offer Roulette" href="/docs/rasoi-offer-roulette/" description="DOOMFORGE 2026 marketing-track case docs." />
-  <LinkCard title="Noyyal Treasury" href="/docs/noyyal-treasury/" description="DOOMFORGE 2026 finance-track case docs." />
+  <LinkCard title="Members Portal (Reimagined)" href="/docs/members-portal-reimagined/" description="Product, architecture, and operations docs for the 180DC members portal." />
+  <LinkCard title="Rasoi Offer Roulette" href="/docs/rasoi-offer-roulette/" description="DOOMFORGE 2026 marketing-track case: game design, offers, and brand guardrails." />
+  <LinkCard title="Noyyal Treasury" href="/docs/noyyal-treasury/" description="DOOMFORGE 2026 finance-track case: crisis plan, controls, and sponsor-ready numbers." />
 </CardGrid>
 
-<div style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--sl-color-gray-5); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-  <img src="/docs/VIT-chennai.png" alt="VIT Chennai campus" width="120" style="border-radius: 10px; border: 1px solid var(--sl-color-gray-5);" />
-  <p style="margin: 0; color: var(--sl-color-gray-3); font-size: 0.9rem;">
-    <strong style="color: var(--sl-color-white);">180 Degrees Consulting, VIT Chennai</strong><br />
-    Social impact consulting. Student-led. Built for real outcomes.
-  </p>
+<div class="dc-brand-footer">
+  <img src="/docs/VIT-chennai.png" alt="VIT Chennai campus" class="dc-brand-footer-image" width="120" height="90" loading="lazy" />
+  <div class="dc-brand-footer-copy">
+    <p class="dc-brand-footer-title">180 Degrees Consulting, VIT Chennai</p>
+    <p class="dc-brand-footer-text">Social impact consulting. Student-led. Built for real outcomes.</p>
+  </div>
+  <a class="dc-brand-footer-link" href="https://github.com/180DC-VIT-CHENNAI" target="_blank" rel="noreferrer">180DC on GitHub ↗</a>
 </div>

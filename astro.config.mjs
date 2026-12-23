@@ -22,6 +22,9 @@ export default defineConfig({
       ],
       customCss: ['./src/styles/custom.css'],
       sidebar,
+      components: {
+        Hero: './src/components/Hero.astro',
+      },
       head: [
         { tag: 'meta', attrs: { name: 'theme-color', content: '#8DC63F' } },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },

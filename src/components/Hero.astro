@@ -1,0 +1,77 @@
+---
+const { data } = Astro.locals.starlightRoute.entry;
+const { tagline, actions = [] } = data.hero ?? {};
+const isSplash = data.template === 'splash';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+{isSplash ? (
+  <section class="dc-hero">
+    <div class="dc-hero-inner">
+      <div class="dc-hero-copy">
+        <h1 id="_top" data-page-title class="dc-title">
+          <span class="dc-title-line dc-title-light">Build impact.</span>
+          <span class="dc-title-line dc-title-strong">Find the <span class="dc-title-accent">playbook.</span></span>
+        </h1>
+
+        <p class="dc-tagline">
+          {tagline ?? "Guides, playbooks, and project references for 180DC VIT Chennai — organized, searchable, and built for the team."}
+        </p>
+
+        {actions.length > 0 && (
+          <div class="dc-actions">
+            {actions.map((action, i) => (
+              <a class:list={['dc-btn', i === 0 ? 'dc-btn-primary' : 'dc-btn-ghost']} href={action.link}>
+                <span>{action.text}</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  {i === 0
+                    ? <><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></>
+                    : <><path d="M7 17 17 7"/><path d="M7 7h10v10"/></>}
+                </svg>
+              </a>
+            ))}
+          </div>
+        )}
+
+        <div class="dc-trust" aria-label="180DC context">
+          <span class="dc-trust-pill">World’s largest university-based consultancy</span>
+          <span class="dc-trust-sep" aria-hidden="true"></span>
+          <span class="dc-trust-text">Social impact consulting, student-led</span>
+        </div>
+      </div>
+
+      <div class="dc-hero-visual">
+        <div class="dc-hero-frame">
+          <div class="dc-frame-top">
+            <span class="dc-frame-dot"></span>
+            <span class="dc-frame-dot"></span>
+            <span class="dc-frame-dot"></span>
+            <span class="dc-frame-label">VIT Chennai</span>
+          </div>
+          <div class="dc-hero-media">
+            <img
+              src={`${base}/VIT-chennai.png`}
+              alt="VIT Chennai campus"
+              class="dc-hero-image"
+              loading="eager"
+              decoding="async"
+              width="1200"
+              height="900"
+            />
+            <div class="dc-hero-overlay" aria-hidden="true"></div>
+            <div class="dc-hero-badge">
+              <p class="dc-hero-badge-kicker">180DC VITC</p>
+              <p class="dc-hero-badge-main">Documentation hub</p>
+              <p class="dc-hero-badge-sub">Guides, playbooks & project references</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+) : (
+  <div class="default-hero">
+    <h1 id="_top" data-page-title>{data.title}</h1>
+    {data.description && <p class="tagline">{data.description}</p>}
+  </div>
+)}
