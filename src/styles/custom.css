@@ -54,8 +54,21 @@ header.header {
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   border-bottom: 1px solid color-mix(in srgb, var(--sl-color-accent) 16%, var(--sl-color-gray-5));
 }
-.site-title { font-weight: 700; letter-spacing: -0.01em; }
-.site-title img { height: 2.2rem; width: auto; max-height: 2.4rem; }
+.site-title { font-weight: 700; letter-spacing: -0.01em; gap: 0.75rem; color: var(--sl-color-white); }
+:root[data-theme='light'] .site-title { color: #141714; }
+.site-title img { height: 2.1rem; width: auto; max-height: 2.4rem; }
+.site-title span {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+@media (max-width: 30rem) {
+  .site-title span { font-size: 0.88rem; }
+}
+@media (max-width: 24rem) {
+  .site-title span { display: none; }
+}
 /* Spacious sidebars (left nav + right TOC) */
 :root {
   --sl-sidebar-width: 19rem;
@@ -664,3 +677,47 @@ mobile-starlight-toc nav {
   .dc-btn, .card, .sl-link-card, .pagination-links a { transition: none; }
   .dc-hero-copy, .dc-hero-visual { animation: none; }
 }
+
+/* Global footer */
+.dc-global-footer {
+  margin-top: 2.5rem;
+  padding: 1.25rem 0 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--sl-color-accent) 14%, var(--sl-color-gray-5));
+}
+.dc-global-footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+}
+.dc-global-footer-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+  letter-spacing: -0.01em;
+}
+:root[data-theme='light'] .dc-global-footer-title { color: #141714; }
+.dc-global-footer-sep { color: #8DC63F; margin: 0 0.2rem; }
+.dc-global-footer-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--sl-color-gray-3);
+}
+:root[data-theme='light'] .dc-global-footer-sub { color: #666; }
+.dc-global-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  flex-wrap: wrap;
+}
+.dc-global-footer-links a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+:root[data-theme='light'] .dc-global-footer-links a { color: #5f5f5f; }
+.dc-global-footer-links a:hover { color: #8DC63F; }

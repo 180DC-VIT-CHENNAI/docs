@@ -14,7 +14,7 @@ export default defineConfig({
       logo: {
         light: './src/assets/official-logo.png',
         dark: './src/assets/official-logo.png',
-        replacesTitle: true,
+        replacesTitle: false,
       },
       favicon: '/favicon.png',
       social: [
@@ -24,6 +24,7 @@ export default defineConfig({
       sidebar,
       components: {
         Hero: './src/components/Hero.astro',
+        Footer: './src/components/Footer.astro',
       },
       head: [
         { tag: 'meta', attrs: { name: 'theme-color', content: '#8DC63F' } },
