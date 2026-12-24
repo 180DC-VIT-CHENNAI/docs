@@ -1,0 +1,92 @@
+---
+import {
+  BookMarked,
+  BookOpen,
+  Boxes,
+  Briefcase,
+  Calculator,
+  ChefHat,
+  Compass,
+  Database,
+  DatabaseBackup,
+  FileText,
+  FlaskConical,
+  FolderOpen,
+  Gauge,
+  GitBranch,
+  Globe,
+  HardDriveDownload,
+  House,
+  Landmark,
+  LayoutDashboard,
+  ListChecks,
+  Mail,
+  Network,
+  Newspaper,
+  Palette,
+  PlugZap,
+  Rocket,
+  ScrollText,
+  ServerCog,
+  ShieldCheck,
+  Sparkles,
+  Table2,
+  Users,
+  UtensilsCrossed,
+  Wallet,
+  Workflow,
+  Wrench,
+  Zap,
+} from 'lucide-astro';
+
+const ICONS = {
+  'book-marked': BookMarked,
+  'book-open': BookOpen,
+  boxes: Boxes,
+  briefcase: Briefcase,
+  calculator: Calculator,
+  'chef-hat': ChefHat,
+  compass: Compass,
+  database: Database,
+  'database-backup': DatabaseBackup,
+  'file-text': FileText,
+  'flask-conical': FlaskConical,
+  'folder-open': FolderOpen,
+  gauge: Gauge,
+  'git-branch': GitBranch,
+  globe: Globe,
+  'hard-drive-download': HardDriveDownload,
+  house: House,
+  landmark: Landmark,
+  'layout-dashboard': LayoutDashboard,
+  'list-checks': ListChecks,
+  mail: Mail,
+  network: Network,
+  newspaper: Newspaper,
+  palette: Palette,
+  'plug-zap': PlugZap,
+  rocket: Rocket,
+  'scroll-text': ScrollText,
+  'server-cog': ServerCog,
+  'shield-check': ShieldCheck,
+  sparkles: Sparkles,
+  table: Table2,
+  users: Users,
+  utensils: UtensilsCrossed,
+  wallet: Wallet,
+  workflow: Workflow,
+  wrench: Wrench,
+  zap: Zap,
+};
+
+interface Props {
+  name?: string;
+  size?: number | string;
+  class?: string;
+}
+
+const { name = 'file-text', size = 16, class: className } = Astro.props;
+const Icon = ICONS[name] ?? FileText;
+---
+
+<Icon size={size} strokeWidth={1.9} class={className} aria-hidden="true" />

@@ -96,8 +96,54 @@ header.header {
 .sidebar-content details > summary .large {
   letter-spacing: 0.005em;
 }
+/* Sidebar Lucide icons */
+.dc-side-icon {
+  flex: 0 0 auto;
+  color: var(--sl-color-gray-3);
+  margin-inline-end: 0.15rem;
+}
+.dc-side-link:hover .dc-side-icon,
+.sidebar-content summary:hover .dc-side-icon {
+  color: #8DC63F;
+}
+.dc-side-link[aria-current='page'] .dc-side-icon {
+  color: inherit;
+}
+.sidebar-content .group-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+/* Thin, theme-aware scrollbars for both sidebars */
+.sidebar-content,
+.right-sidebar,
+.right-sidebar-panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sl-color-gray-4) transparent;
+}
+.sidebar-content::-webkit-scrollbar,
+.right-sidebar::-webkit-scrollbar,
+.right-sidebar-panel::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-content::-webkit-scrollbar-thumb,
+.right-sidebar::-webkit-scrollbar-thumb,
+.right-sidebar-panel::-webkit-scrollbar-thumb {
+  background: var(--sl-color-gray-4);
+  border-radius: 999px;
+}
+.sidebar-content::-webkit-scrollbar-track,
+.right-sidebar::-webkit-scrollbar-track,
+.right-sidebar-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* "On this page" — strictly limited to the viewport, scrolls internally */
 .right-sidebar-panel {
   padding: 1rem 0 2rem 1rem;
+  max-height: calc(100dvh - var(--sl-nav-height, 3.5rem) - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 starlight-toc nav {
   padding-inline-start: 0.25rem;
@@ -122,12 +168,20 @@ starlight-toc h2 {
   .main-pane {
     padding-inline: clamp(1rem, 2vw, 2rem);
   }
-  [data-has-sidebar][data-has-toc] .main-pane {
-    width: calc(100% - (var(--sl-sidebar-width) * 0.15));
+  .right-sidebar {
+    top: var(--sl-nav-height, 3.5rem);
+    height: calc(100dvh - var(--sl-nav-height, 3.5rem));
+    max-height: calc(100dvh - var(--sl-nav-height, 3.5rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
 @media (max-width: 72rem) {
   .right-sidebar { border-inline-start: 0; }
+  .right-sidebar-panel {
+    max-height: none;
+    overflow-y: visible;
+  }
 }
 
 /* Type */
@@ -681,6 +735,9 @@ starlight-toc h2 {
 /* Mobile TOC / breadcrumbs */
 mobile-starlight-toc nav {
   border-radius: 12px;
+  max-height: 60dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .breadcrumbs {
   font-size: 0.82rem;

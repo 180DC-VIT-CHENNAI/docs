@@ -1,0 +1,237 @@
+---
+import LucideIcon from './LucideIcon.astro';
+import SidebarRestorePoint from './SidebarRestorePoint.astro';
+
+// Minimal local types (Starlight does not export its sidebar types publicly).
+type SidebarLinkEntry = {
+  type: 'link';
+  label: string;
+  href: string;
+  isCurrent: boolean;
+  badge?: { text: string; variant?: string; class?: string } | undefined;
+  attrs: Record<string, unknown> & { class?: string };
+};
+type SidebarGroupEntry = {
+  type: 'group';
+  label: string;
+  entries: SidebarEntry[];
+  collapsed: boolean;
+  badge?: { text: string; variant?: string; class?: string } | undefined;
+};
+type SidebarEntry = SidebarLinkEntry | SidebarGroupEntry;
+
+function flattenSidebar(entries: SidebarEntry[]): SidebarLinkEntry[] {
+  return entries.flatMap((entry) =>
+    entry.type === 'link' ? [entry] : flattenSidebar(entry.entries),
+  );
+}
+
+interface Props {
+  sublist: SidebarEntry[];
+  nested?: boolean;
+}
+
+const { sublist, nested } = Astro.props;
+
+// Lucide icons for sidebar groups (groups have no attrs in Starlight config,
+// so derive from the group label).
+const GROUP_ICONS: Array<[string, string]> = [
+  ['start here', 'compass'],
+  ['members portal', 'layout-dashboard'],
+  ['rasoi', 'chef-hat'],
+  ['noyyal', 'landmark'],
+  ['architecture', 'network'],
+  ['decisions', 'git-branch'],
+  ['compatibility', 'plug-zap'],
+  ['contracts', 'scroll-text'],
+  ['design', 'palette'],
+  ['domain', 'globe'],
+  ['execution', 'list-checks'],
+  ['operations', 'server-cog'],
+  ['product', 'briefcase'],
+  ['quality', 'shield-check'],
+];
+
+function groupIcon(label: string): string {
+  const lower = label.toLowerCase();
+  for (const [key, icon] of GROUP_ICONS) if (lower.includes(key)) return icon;
+  return 'folder-open';
+}
+
+// Links carry an explicit icon via `data-lucide` in sidebar attrs
+// (see scripts/sync-docs.mjs). Fall back to href/label inference.
+function linkIcon(entry: SidebarLinkEntry): string {
+  const explicit = (entry.attrs as Record<string, unknown> | undefined)?.['data-lucide'];
+  if (typeof explicit === 'string' && explicit) return explicit;
+  const href = entry.href.toLowerCase();
+  const label = entry.label.toLowerCase();
+  if (href.endsWith('/docs/') || href.endsWith('/docs')) return 'house';
+  if (label.includes('quickstart')) return 'zap';
+  if (label.includes('destination') || label.includes('dictionary')) return 'table';
+  if (label.includes('scoring') || label.includes('simulator')) return 'calculator';
+  if (label.includes('backup')) return 'database-backup';
+  if (label.includes('deploy')) return 'rocket';
+  if (label.includes('newsletter') || label.includes('mail') || label.includes('ses') || label.includes('spacemail')) return 'mail';
+  if (label.includes('testing')) return 'flask-conical';
+  if (label.includes('architecture')) return 'network';
+  if (href.includes('/decisions/') || label.startsWith('adr-')) return 'git-branch';
+  if (href.includes('/compatibility/')) return 'plug-zap';
+  if (href.includes('/contracts/')) return 'scroll-text';
+  if (href.includes('/design/')) return 'palette';
+  if (href.includes('/domain/')) return 'globe';
+  if (href.includes('/execution/')) return 'list-checks';
+  if (href.includes('/operations/')) return 'server-cog';
+  if (href.includes('/product/')) return 'briefcase';
+  if (href.includes('/quality/')) return 'shield-check';
+  if (label.includes('data model')) return 'database';
+  if (label.includes('documentation index') || label.includes('overview')) return 'book-open';
+  return 'file-text';
+}
+---
+
+<ul class:list={{ 'top-level': !nested }}>
+  {
+    sublist.map((entry) => (
+      <li>
+        {entry.type === 'link' ? (
+          <a
+            href={entry.href}
+            aria-current={entry.isCurrent ? 'page' : undefined}
+            class:list={['dc-side-link', { large: !nested }, entry.attrs.class]}
+            {...entry.attrs}
+          >
+            <LucideIcon name={linkIcon(entry)} size={nested ? 15 : 16} class="dc-side-icon" />
+            <span>{entry.label}</span>
+            {entry.badge && (
+              <span class:list={['sl-badge', entry.badge.variant, entry.badge.class]}>{entry.badge.text}</span>
+            )}
+          </a>
+        ) : (
+          <details open={flattenSidebar(entry.entries).some((i) => i.isCurrent) || !entry.collapsed}>
+            <summary>
+              <span class="group-label">
+                <LucideIcon name={groupIcon(entry.label)} size={nested ? 15 : 17} class="dc-side-icon dc-side-icon-group" />
+                <span class="large">{entry.label}</span>
+                {entry.badge && (
+                  <span class:list={['sl-badge', entry.badge.variant, entry.badge.class]}>{entry.badge.text}</span>
+                )}
+              </span>
+              <svg
+                aria-hidden="true"
+                class="caret"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </summary>
+            <SidebarRestorePoint />
+            <Astro.self sublist={entry.entries} nested />
+          </details>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  @layer starlight.core {
+    ul {
+      --sl-sidebar-item-padding-inline: 0.5rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      overflow-wrap: anywhere;
+    }
+
+    ul ul li {
+      margin-inline-start: var(--sl-sidebar-item-padding-inline);
+      border-inline-start: 1px solid var(--sl-color-hairline-light);
+      padding-inline-start: var(--sl-sidebar-item-padding-inline);
+    }
+
+    .large {
+      font-size: var(--sl-text-lg);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+
+    .top-level > li + li {
+      margin-top: 0.75rem;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.2em var(--sl-sidebar-item-padding-inline);
+      line-height: 1.4;
+      cursor: pointer;
+      user-select: none;
+    }
+    summary::marker,
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .caret {
+      transition: transform 0.2s ease-in-out;
+      flex-shrink: 0;
+    }
+    :global([dir='rtl']) .caret {
+      transform: rotateZ(180deg);
+    }
+    [open] > summary .caret {
+      transform: rotateZ(90deg);
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 0.25rem;
+      text-decoration: none;
+      color: var(--sl-color-gray-2);
+      padding: 0.3em var(--sl-sidebar-item-padding-inline);
+      line-height: 1.4;
+    }
+
+    a:hover,
+    a:focus {
+      color: var(--sl-color-white);
+    }
+
+    [aria-current='page'],
+    [aria-current='page']:hover,
+    [aria-current='page']:focus {
+      font-weight: 600;
+      color: var(--sl-color-text-invert);
+      background-color: var(--sl-color-text-accent);
+    }
+
+    a > *:not(:last-child),
+    .group-label > *:not(:last-child) {
+      margin-inline-end: 0.25em;
+    }
+
+    @media (min-width: 50rem) {
+      .top-level > li + li {
+        margin-top: 0.5rem;
+      }
+      .large {
+        font-size: var(--sl-text-base);
+      }
+      a {
+        font-size: var(--sl-text-sm);
+      }
+    }
+  }
+</style>

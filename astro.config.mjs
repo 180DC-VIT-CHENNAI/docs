@@ -25,6 +25,7 @@ export default defineConfig({
       components: {
         Hero: './src/components/Hero.astro',
         Footer: './src/components/Footer.astro',
+        Sidebar: './src/components/Sidebar.astro',
       },
       head: [
         { tag: 'meta', attrs: { name: 'theme-color', content: '#8DC63F' } },

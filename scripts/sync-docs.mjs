@@ -64,6 +64,33 @@ function titleFromName(name) {
     .trim();
 }
 
+// Lucide icon name for a sidebar link, inferred from its slug/label.
+// Rendered by src/components/SidebarSublist.astro via the `data-lucide` attr.
+function iconFor(slug = '', label = '') {
+  const s = String(slug).toLowerCase();
+  const l = String(label).toLowerCase();
+  if (l.includes('quickstart')) return 'zap';
+  if (s.endsWith('dictionary') || l.includes('dictionary')) return 'table';
+  if (l.includes('scoring') || l.includes('simulator')) return 'calculator';
+  if (l.includes('backup')) return 'database-backup';
+  if (l.includes('deploy')) return 'rocket';
+  if (l.includes('newsletter') || l.includes('mail') || l.includes('ses') || l.includes('spacemail')) return 'mail';
+  if (l.includes('testing')) return 'flask-conical';
+  if (s.includes('/architecture/') || l.includes('architecture')) return 'network';
+  if (s.includes('/decisions/') || l.startsWith('adr-')) return 'git-branch';
+  if (s.includes('/compatibility/')) return 'plug-zap';
+  if (s.includes('/contracts/')) return 'scroll-text';
+  if (s.includes('/design/') || l.includes('design')) return 'palette';
+  if (s.includes('/domain/')) return 'globe';
+  if (s.includes('/execution/')) return 'list-checks';
+  if (s.includes('/operations/')) return 'server-cog';
+  if (s.includes('/product/')) return 'briefcase';
+  if (s.includes('/quality/')) return 'shield-check';
+  if (l.includes('data model')) return 'database';
+  if (l.includes('documentation index') || l.includes('overview')) return 'book-open';
+  return 'file-text';
+}
+
 function readFrontmatterTitle(file) {
   try {
     const txt = fs.readFileSync(file, 'utf8');
@@ -125,7 +152,7 @@ function sidebarFromMintlifyDocsJson(docsJson, slugPrefix) {
       const s = entry.replace(/^\//, '');
       const label = titleFromName(path.basename(s));
       const slug = (path.posix.join(slugPrefix, s).replace(/\/index$/i, '').replace(/^index$/i, '') || slugPrefix).toLowerCase();
-      return { label, slug };
+      return { label, slug, attrs: { 'data-lucide': iconFor(slug, label) } };
     }
     if (!entry || typeof entry !== 'object') return null;
     if (entry.pages) {
@@ -133,7 +160,7 @@ function sidebarFromMintlifyDocsJson(docsJson, slugPrefix) {
       if (entry.root) {
         const rootSlug = (path.posix.join(slugPrefix, String(entry.root).replace(/^\//, '')).replace(/\/index$/i, '') || slugPrefix).toLowerCase();
         const rootLabel = entry.group || entry.tab || titleFromName(path.basename(String(entry.root)));
-        if (!items.some((i) => i.slug === rootSlug)) items.unshift({ label: rootLabel, slug: rootSlug });
+        if (!items.some((i) => i.slug === rootSlug)) items.unshift({ label: rootLabel, slug: rootSlug, attrs: { 'data-lucide': iconFor(rootSlug, rootLabel) } });
       }
       return {
         label: entry.group || entry.tab || titleFromName(String(entry.root || 'Section')),
@@ -170,7 +197,7 @@ function fileItem(destDir, slugPrefix, file) {
   const rel = path.relative(destDir, file).replace(/\\/g, '/');
   const slug = (path.posix.join(slugPrefix, rel.replace(/\.(md|mdx)$/i, '').replace(/\/index$/i, '').replace(/^index$/i, '')) || slugPrefix).toLowerCase();
   const t = readFrontmatterTitle(file) || titleFromName(path.basename(rel));
-  return { label: t, slug };
+  return { label: t, slug, attrs: { 'data-lucide': iconFor(slug, t) } };
 }
 
 function sidebarFromFilesystem(destDir, slugPrefix) {
@@ -238,7 +265,7 @@ function syncOne(source, tmpRoot) {
   const srcDocs = path.join(repoDir, 'docs');
   if (!fs.existsSync(srcDocs)) {
     console.warn(`  ! no docs/ folder found in ${repo}, skipping`);
-    return { slug, label, items: [{ label: 'Overview', slug }] };
+    return { slug, label, items: [{ label: 'Overview', slug, attrs: { 'data-lucide': 'book-open' } }] };
   }
 
   const dest = path.join(CONTENT_ROOT, slug);
@@ -260,7 +287,7 @@ function syncOne(source, tmpRoot) {
   if (!items) items = sidebarFromFilesystem(dest, slug);
 
   const finalItems = flattenTop(items, label);
-  return { slug, label, items: finalItems.length ? finalItems : [{ label: 'Overview', slug }] };
+  return { slug, label, items: finalItems.length ? finalItems : [{ label: 'Overview', slug, attrs: { 'data-lucide': 'book-open' } }] };
 }
 
 function writeGeneratedSidebar(entries) {
@@ -305,7 +332,7 @@ function main() {
       if (!fs.existsSync(indexPath)) {
         fs.writeFileSync(indexPath, `---\ntitle: "${source.label}"\ndescription: "Docs for ${source.label}."\n---\n\nDocs for this repo have not been synced yet. Run the sync workflow or \`npm run sync-docs -- --slug ${source.slug}\`.\n`, 'utf8');
       }
-      entries.push({ slug: source.slug, label: source.label, items: [{ label: 'Overview', slug: source.slug }] });
+      entries.push({ slug: source.slug, label: source.label, items: [{ label: 'Overview', slug: source.slug, attrs: { 'data-lucide': 'book-open' } }] });
     }
   }
 
