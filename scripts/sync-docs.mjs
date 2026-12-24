@@ -70,14 +70,8 @@ function iconFor(slug = '', label = '') {
   const s = String(slug).toLowerCase();
   const l = String(label).toLowerCase();
   if (l.includes('quickstart')) return 'zap';
-  if (s.endsWith('dictionary') || l.includes('dictionary')) return 'table';
-  if (l.includes('scoring') || l.includes('simulator')) return 'calculator';
-  if (l.includes('backup')) return 'database-backup';
-  if (l.includes('deploy')) return 'rocket';
-  if (l.includes('newsletter') || l.includes('mail') || l.includes('ses') || l.includes('spacemail')) return 'mail';
-  if (l.includes('testing')) return 'flask-conical';
-  if (s.includes('/architecture/') || l.includes('architecture')) return 'network';
   if (s.includes('/decisions/') || l.startsWith('adr-')) return 'git-branch';
+  if (s.includes('/architecture/')) return 'network';
   if (s.includes('/compatibility/')) return 'plug-zap';
   if (s.includes('/contracts/')) return 'scroll-text';
   if (s.includes('/design/') || l.includes('design')) return 'palette';

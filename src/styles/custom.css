@@ -96,11 +96,17 @@ header.header {
 .sidebar-content details > summary .large {
   letter-spacing: 0.005em;
 }
-/* Sidebar Lucide icons */
+/* Sidebar Lucide icons — groups + top-level links only; leaf links are text */
 .dc-side-icon {
   flex: 0 0 auto;
   color: var(--sl-color-gray-3);
-  margin-inline-end: 0.15rem;
+  margin-top: 0.18em;
+}
+.sidebar-content a.dc-side-link {
+  gap: 0.65rem;
+}
+.sidebar-content a.dc-side-link .dc-side-icon {
+  margin-inline-end: 0;
 }
 .dc-side-link:hover .dc-side-icon,
 .sidebar-content summary:hover .dc-side-icon {
@@ -111,8 +117,26 @@ header.header {
 }
 .sidebar-content .group-label {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
+  gap: 0.65rem;
   min-width: 0;
+}
+.sidebar-content .group-label .dc-side-icon {
+  margin-inline-end: 0;
+}
+.sidebar-content .group-label .dc-side-icon {
+  margin-top: 0.22em;
+}
+/* Multi-line labels: icon sits on the first line, wrapped text aligns under the label */
+.sidebar-content a.dc-side-link {
+  align-items: flex-start;
+}
+.sidebar-content a.dc-side-link > span {
+  min-width: 0;
+}
+/* Deep leaf links (depth 2+, no icon): indent so text aligns with the group label text above */
+.sidebar-content ul ul ul a.dc-side-link {
+  padding-left: 1.05rem;
 }
 /* Thin, theme-aware scrollbars for both sidebars */
 .sidebar-content,
