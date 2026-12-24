@@ -19,70 +19,70 @@ export const generatedSidebar = [
             "label": "ADR-005 — Personal deployment database evaluation",
             "slug": "members-portal-reimagined/architecture/decisions/005-personal-database-evaluation",
             "attrs": {
-              "data-lucide": "rocket"
+              "data-lucide": "git-branch"
             }
           },
           {
             "label": "ADR-006 — Android client foundation",
             "slug": "members-portal-reimagined/architecture/decisions/006-android-client-foundation",
             "attrs": {
-              "data-lucide": "network"
+              "data-lucide": "git-branch"
             }
           },
           {
             "label": "ADR-007: Rewrite the members portal on Void, with Google-only sign-in and a personnel system",
             "slug": "members-portal-reimagined/architecture/decisions/007-void-portal-rewrite",
             "attrs": {
-              "data-lucide": "network"
+              "data-lucide": "git-branch"
             }
           },
           {
             "label": "ADR-008: Send portal email through Cloudflare Email Sending",
             "slug": "members-portal-reimagined/architecture/decisions/008-portal-cloudflare-email-sending",
             "attrs": {
-              "data-lucide": "mail"
+              "data-lucide": "git-branch"
             }
           },
           {
             "label": "ADR-009: Newsletter in the fresh Void portal",
             "slug": "members-portal-reimagined/architecture/decisions/009-portal-newsletter",
             "attrs": {
-              "data-lucide": "mail"
+              "data-lucide": "git-branch"
             }
           },
           {
             "label": "ADR-010 - Portal collaboration without additional services",
             "slug": "members-portal-reimagined/architecture/decisions/010-portal-collaboration",
             "attrs": {
-              "data-lucide": "network"
+              "data-lucide": "git-branch"
             }
           },
           {
             "label": "ADR-011: Shared mailbox ACLs and review-gated sending",
             "slug": "members-portal-reimagined/architecture/decisions/011-shared-mailbox-review",
             "attrs": {
-              "data-lucide": "mail"
+              "data-lucide": "git-branch"
             }
           },
           {
             "label": "ADR-012: Shared mailbox inbound storage, threading and quarantine",
             "slug": "members-portal-reimagined/architecture/decisions/012-shared-mailbox-inbound",
             "attrs": {
-              "data-lucide": "mail"
+              "data-lucide": "git-branch"
             }
           },
           {
             "label": "ADR-004: Separate newsletter website (Ken-style) in its own repository",
             "slug": "members-portal-reimagined/architecture/decisions/adr-004-newsletter_separate_site",
             "attrs": {
-              "data-lucide": "mail"
+              "data-lucide": "git-branch"
             }
           },
           {
             "label": "Architecture Decisions",
             "slug": "members-portal-reimagined/architecture/decisions/readme",
             "attrs": {
-              "data-lucide": "network"
+              "data-lucide": "git-branch"
             }
           },
           {
@@ -231,7 +231,7 @@ export const generatedSidebar = [
             "label": "MAIL-05 / B2 coverage against spec section 3.7",
             "slug": "members-portal-reimagined/execution/tmpl-b2-coverage",
             "attrs": {
-              "data-lucide": "mail"
+              "data-lucide": "list-checks"
             }
           },
           {
@@ -258,42 +258,42 @@ export const generatedSidebar = [
             "label": "Backblaze B2 backup and R2 failover (reimagined)",
             "slug": "members-portal-reimagined/operations/backup_b2",
             "attrs": {
-              "data-lucide": "database-backup"
+              "data-lucide": "server-cog"
             }
           },
           {
             "label": "Monorepo Build & Deployment Guide",
             "slug": "members-portal-reimagined/operations/build_and_deploy",
             "attrs": {
-              "data-lucide": "rocket"
+              "data-lucide": "server-cog"
             }
           },
           {
             "label": "Newsletter Editor System",
             "slug": "members-portal-reimagined/operations/newsletter_editor",
             "attrs": {
-              "data-lucide": "mail"
+              "data-lucide": "server-cog"
             }
           },
           {
             "label": "Amazon SES Setup for 180DC",
             "slug": "members-portal-reimagined/operations/ses_setup",
             "attrs": {
-              "data-lucide": "mail"
+              "data-lucide": "server-cog"
             }
           },
           {
             "label": "Spacemail Setup for 180DC",
             "slug": "members-portal-reimagined/operations/spacemail_setup",
             "attrs": {
-              "data-lucide": "mail"
+              "data-lucide": "server-cog"
             }
           },
           {
             "label": "Deployment — 180DC VIT Chennai Platform",
             "slug": "members-portal-reimagined/operations/deployment",
             "attrs": {
-              "data-lucide": "rocket"
+              "data-lucide": "server-cog"
             }
           }
         ]
@@ -333,7 +333,7 @@ export const generatedSidebar = [
             "label": "Testing Strategy — 180DC VIT Chennai Platform",
             "slug": "members-portal-reimagined/quality/testing-strategy",
             "attrs": {
-              "data-lucide": "flask-conical"
+              "data-lucide": "shield-check"
             }
           }
         ]
@@ -348,14 +348,14 @@ export const generatedSidebar = [
         "label": "Data dictionary",
         "slug": "rasoi-offer-roulette/data_dictionary",
         "attrs": {
-          "data-lucide": "table"
+          "data-lucide": "file-text"
         }
       },
       {
         "label": "Scoring and the hidden simulator",
         "slug": "rasoi-offer-roulette/scoring",
         "attrs": {
-          "data-lucide": "calculator"
+          "data-lucide": "file-text"
         }
       }
     ]
@@ -368,14 +368,14 @@ export const generatedSidebar = [
         "label": "Data dictionary",
         "slug": "noyyal-treasury/data_dictionary",
         "attrs": {
-          "data-lucide": "table"
+          "data-lucide": "file-text"
         }
       },
       {
         "label": "Scoring and the judge's simulator",
         "slug": "noyyal-treasury/scoring",
         "attrs": {
-          "data-lucide": "calculator"
+          "data-lucide": "file-text"
         }
       }
     ]
